@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import portraitCutout from "../../../../public/portrait-cutout.webp";
 import { resumeUrls } from "@/shared/constants/profile";
 import { Container } from "@/shared/ui";
 import { useLanguage } from "@/shared/i18n";
@@ -28,14 +29,16 @@ export function Hero() {
 
           <div className="grid md:grid-cols-2 md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-end">
             <div className="relative z-10 border-b-2 border-foreground md:col-span-2 lg:order-2 lg:col-span-1 lg:-mt-[calc(min(14vw,11.5rem)*0.6)] lg:border-b-0">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[-25%] top-[8%] bottom-0 -z-10 hidden bg-[radial-gradient(ellipse_55%_58%_at_50%_58%,oklch(0.94_0.016_85_/_0.09),transparent_72%)] dark:block"
+              />
               <Image
-                src="/portrait-cutout.webp"
+                src={portraitCutout}
                 alt={t("hero.portraitAlt")}
-                width={779}
-                height={1272}
                 priority
                 sizes="(min-width: 1024px) 30vw, 68vw"
-                className="-mt-[6vw] ml-auto block h-auto w-[68%] max-w-sm sm:w-[52%] lg:m-0 lg:h-[clamp(26rem,calc(100svh-13rem),46rem)] lg:w-auto lg:max-w-none"
+                className="-mt-[6vw] ml-auto block h-auto w-[68%] max-w-sm sm:w-[52%] lg:m-0 lg:h-[clamp(26rem,calc(100svh-13rem),46rem)] lg:w-auto lg:max-w-none dark:brightness-[1.05] dark:contrast-[1.03]"
               />
             </div>
 
