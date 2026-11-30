@@ -23,7 +23,7 @@ const STORAGE_KEY = "portfolio-locale";
  * 2. navigator.language (browser preference)
  * 3. fallback "fr" (portfolio is French-first per the owner's profile)
  */
-function detectInitialLocale(): Locale {
+export function detectInitialLocale(): Locale {
   if (typeof window === "undefined") return "fr";
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
@@ -31,8 +31,15 @@ function detectInitialLocale(): Locale {
   } catch {
     /* ignore */
   }
-  const nav = navigator.language?.toLowerCase() ?? "";
-  if (nav.startsWith("en")) return "en";
+  const preferred =
+    navigator.languages && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language];
+  for (const raw of preferred) {
+    const lang = raw?.toLowerCase() ?? "";
+    if (lang.startsWith("en")) return "en";
+    if (lang.startsWith("fr")) return "fr";
+  }
   return "fr";
 }
 
@@ -50,6 +57,18 @@ export function LanguageProvider({ children, messages }: LanguageProviderProps) 
     const detected = detectInitialLocale();
     setLocaleState(detected);
   }, []);
+
+  React.useEffect(() => {
+    document.documentElement.lang = locale;
+    const dict = messages[locale] as Record<string, unknown>;
+    if (typeof dict["meta.title"] === "string") {
+      document.title = dict["meta.title"];
+    }
+    if (typeof dict["meta.description"] === "string") {
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", dict["meta.description"]);
+    }
+  }, [locale, messages]);
 
   const setLocale = React.useCallback((next: Locale) => {
     setLocaleState(next);

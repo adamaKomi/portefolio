@@ -58,8 +58,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Adama Komi" }],
   creator: "Adama Komi",
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [{ url: "/icon.svg?v=ak", type: "image/svg+xml" }],
+    shortcut: "/icon.svg?v=ak",
+    apple: "/icon.svg?v=ak",
   },
   openGraph: {
     title: "Adama Komi — Ingénieur logiciel",
@@ -68,22 +69,14 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Adama Komi",
     locale: "fr_FR",
+    alternateLocale: ["en_US"],
     type: "website",
-    images: [
-      {
-        url: `${siteUrl}/opengraph-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "Adama Komi Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Adama Komi — Ingénieur logiciel",
     description:
       "Ingénieur logiciel basé à Mohammedia. Applications web, mobiles et backend.",
-    images: [`${siteUrl}/opengraph-image.png`],
   },
   robots: {
     index: true,

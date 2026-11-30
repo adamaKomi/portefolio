@@ -40,7 +40,7 @@ export function BlogReader({ slug, onClose, onNavigate }: BlogReaderProps) {
             </DialogDescription>
 
             <div className="mt-10">
-              <ContentRenderer blocks={post.content} />
+              <ContentRenderer blocks={post.content[locale]} />
             </div>
 
             {next && (

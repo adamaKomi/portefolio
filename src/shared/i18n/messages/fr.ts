@@ -1,4 +1,8 @@
 export const fr = {
+  // Meta
+  "meta.title": "Adama Komi — Ingénieur logiciel",
+  "meta.description": "Ingénieur logiciel basé à Mohammedia. Je conçois et développe des applications web, mobiles et backend.",
+
   // Common
   "common.close": "Fermer",
   "common.openMenu": "Ouvrir le menu",

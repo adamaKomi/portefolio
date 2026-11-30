@@ -1,4 +1,8 @@
 export const en = {
+  // Meta
+  "meta.title": "Adama Komi — Software Engineer",
+  "meta.description": "Software engineer based in Mohammedia. I design and build web, mobile and backend applications.",
+
   // Common
   "common.close": "Close",
   "common.openMenu": "Open menu",

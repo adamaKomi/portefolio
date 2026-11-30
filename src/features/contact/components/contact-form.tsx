@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { useT } from "@/shared/i18n";
+import { useLanguage } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 
 import { makeContactSchema, type ContactFormValues } from "../schemas/contact-schema";
@@ -35,7 +35,7 @@ const labelClass = "label-caps";
  * - Validation serveur via l'API route (source de vérité)
  */
 export function ContactForm({ className }: { className?: string }) {
-  const t = useT();
+  const { t, locale } = useLanguage();
 
   // Schéma localisé : recalculé quand la langue change.
   const localizedSchema = React.useMemo(
@@ -61,8 +61,24 @@ export function ContactForm({ className }: { className?: string }) {
     control,
     reset,
     setError,
-    formState: { isSubmitting },
+    trigger,
+    formState: { isSubmitting, errors },
   } = form;
+
+  // Quand la langue change, re-valide uniquement les champs déjà en erreur
+  // pour mettre à jour leurs messages dans la nouvelle langue.
+  const prevLocaleRef = React.useRef(locale);
+  React.useEffect(() => {
+    if (prevLocaleRef.current === locale) return;
+    prevLocaleRef.current = locale;
+    const erroredFields = FIELDS.filter((name) => {
+      const err = errors[name];
+      return Boolean(err && err.type !== "server");
+    });
+    if (erroredFields.length > 0) {
+      void trigger(erroredFields);
+    }
+  }, [locale, errors, trigger]);
 
   async function onSubmit(values: ContactFormValues) {
     try {
