@@ -64,37 +64,50 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
 
   return (
     <li id={project.slug} className="scroll-mt-20 border-t border-background/25 last:border-b">
-      <h3>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={open}
-          aria-controls={detailsId}
-          className="group grid w-full grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 pt-10 pb-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:grid-cols-[4rem_1fr_auto] md:pt-14 md:pb-8"
-        >
-          <span className="font-mono text-sm text-primary">{String(index + 1).padStart(2, "0")}</span>
-          <span className="font-display text-title tracking-[-0.03em] group-hover:italic">
-            {project.name}
-          </span>
-          <span
-            aria-hidden
-            className={cn(
-              "font-display text-[clamp(2rem,1.5rem+2vw,3rem)] leading-none transition-transform duration-300",
-              open && "rotate-45"
-            )}
+      <div className="group/row -mx-4 px-4 transition-colors hover:bg-background/[0.04] sm:-mx-6 sm:px-6">
+        <h3>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={detailsId}
+            className="grid w-full cursor-pointer grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 pt-10 pb-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:grid-cols-[4rem_1fr_auto] md:pt-14 md:pb-8"
           >
-            +
-          </span>
-        </button>
-      </h3>
+            <span className="font-mono text-sm text-primary">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-display text-title tracking-[-0.03em] group-hover/row:italic">
+              {project.name}
+            </span>
+            <span className="inline-flex items-center gap-3 self-center">
+              <span className="hidden label-caps opacity-60 transition-all group-hover/row:text-primary group-hover/row:opacity-100 sm:inline">
+                {open ? t("projects.close") : t("projects.open")}
+              </span>
+              <span
+                aria-hidden
+                className={cn(
+                  "font-display text-[clamp(2rem,1.5rem+2vw,3rem)] leading-none transition-all duration-300 group-hover/row:text-primary",
+                  open && "rotate-45 text-primary"
+                )}
+              >
+                +
+              </span>
+            </span>
+          </button>
+        </h3>
 
-      <div className="grid gap-x-3 gap-y-5 pb-10 md:grid-cols-[4rem_1fr] md:pb-14 lg:grid-cols-[4rem_1fr_18rem]">
-        <p className="max-w-2xl text-lg leading-relaxed text-pretty md:col-start-2">{t(project.summaryKey)}</p>
-        <p className="label-caps leading-relaxed opacity-70 md:col-start-2 lg:col-start-auto lg:text-right">
-          {t(project.contextKey)}
-          <br />
-          {project.period}
-        </p>
+        <div
+          onClick={onToggle}
+          className="grid cursor-pointer gap-x-3 gap-y-5 pb-10 md:grid-cols-[4rem_1fr] md:pb-14 lg:grid-cols-[4rem_1fr_18rem]"
+        >
+          <p className="max-w-2xl text-lg leading-relaxed text-pretty md:col-start-2">{t(project.summaryKey)}</p>
+          <p className="label-caps leading-relaxed opacity-70 md:col-start-2 lg:col-start-auto lg:text-right">
+            {t(project.contextKey)}
+            <br />
+            {project.period}
+          </p>
+          <p className="label-caps text-primary sm:hidden">
+            {open ? t("projects.close") : t("projects.open")}
+          </p>
+        </div>
       </div>
 
       <div

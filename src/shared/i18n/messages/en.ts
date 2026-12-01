@@ -114,6 +114,7 @@ export const en = {
 
   // Blog
   "blog.title": "Writing",
+  "blog.read": "Read article",
   "blog.readingTime": "{n} min read",
   "blog.next": "Next article: {title}",
   "blog.a1.title": "Clean Architecture in Node.js: separating business logic from the framework",
