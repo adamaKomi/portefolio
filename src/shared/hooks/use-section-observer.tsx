@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { navSections } from "@/shared/constants/profile";
 
 export interface SectionContextValue {
   active: string | null;
@@ -9,28 +10,57 @@ export interface SectionContextValue {
 
 const SectionContext = React.createContext<SectionContextValue | null>(null);
 
+const NAV_IDS = navSections.map((s) => s.id);
+
 export function SectionObserverProvider({ children }: { children: React.ReactNode }) {
   const [active, setActive] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>("[data-section-id]");
-    if (sections.length === 0) return;
+    let rafId: number | null = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // pick the most visible intersecting entry
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          setActive(visible[0].target.getAttribute("data-section-id"));
+    const computeActive = () => {
+      rafId = null;
+
+      if (window.scrollY < 80) {
+        setActive("hero");
+        return;
+      }
+
+      const nearBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        setActive(NAV_IDS[NAV_IDS.length - 1] ?? null);
+        return;
+      }
+
+      const triggerY = Math.min(window.innerHeight * 0.35, 280);
+      let current: string | null = "hero";
+
+      for (const id of NAV_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = id;
         }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
-    );
+      }
 
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+      setActive(current);
+    };
+
+    const schedule = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(computeActive);
+    };
+
+    computeActive();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return <SectionContext.Provider value={{ active, setActive }}>{children}</SectionContext.Provider>;

@@ -94,7 +94,7 @@ export const en = {
   "journey.title": "Background",
   "journey.experience": "Experience",
   "journey.education": "Education",
-  "journey.exp1.date": "March 2026 – present",
+  "journey.exp1.date": "March – July 2026",
   "journey.exp1.role": "Final-year internship",
   "journey.exp1.org": "Atrait Technologies",
   "journey.exp1.desc": "Design and development of the Editalis SaaS platform.",

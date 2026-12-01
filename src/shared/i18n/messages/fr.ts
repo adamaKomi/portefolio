@@ -94,7 +94,7 @@ export const fr = {
   "journey.title": "Parcours",
   "journey.experience": "Expérience",
   "journey.education": "Formation",
-  "journey.exp1.date": "Mars 2026 – présent",
+  "journey.exp1.date": "Mars – juillet 2026",
   "journey.exp1.role": "Stage de fin d'études (PFE)",
   "journey.exp1.org": "Atrait Technologies",
   "journey.exp1.desc": "Conception et développement de la plateforme SaaS Editalis.",
