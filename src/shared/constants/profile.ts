@@ -10,9 +10,12 @@ export const profile = {
   lastName: "Komi",
 } as const;
 
+export const fiverrUrl = "https://www.fiverr.com/adama133";
+
 export const socials = [
   { name: "GitHub", href: "https://github.com/adamaKomi" },
   { name: "LinkedIn", href: "https://linkedin.com/in/adama-komi" },
+  { name: "Fiverr", href: fiverrUrl },
 ] as const;
 
 export const resumeUrls = {

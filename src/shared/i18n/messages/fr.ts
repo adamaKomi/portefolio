@@ -24,6 +24,7 @@ export const fr = {
   "hero.availability": "Diplômé de la FST Mohammedia, disponible immédiatement pour un CDI.",
   "hero.ctaProjects": "Voir les projets",
   "hero.ctaCv": "Télécharger le CV",
+  "hero.ctaFiverr": "Missions Fiverr",
   "hero.portraitAlt": "Portrait d'Adama Komi",
 
   // About

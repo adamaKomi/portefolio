@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import portraitCutout from "../../../../public/portrait-cutout.webp";
-import { resumeUrls } from "@/shared/constants/profile";
+import { fiverrUrl, resumeUrls } from "@/shared/constants/profile";
 import { Container } from "@/shared/ui";
 import { useLanguage } from "@/shared/i18n";
 
@@ -59,6 +59,9 @@ export function Hero() {
                 </a>
                 <a href={resumeUrls[locale]} target="_blank" rel="noopener noreferrer" className="link-spot">
                   {t("hero.ctaCv")}
+                </a>
+                <a href={fiverrUrl} target="_blank" rel="noopener noreferrer" className="link-spot">
+                  {t("hero.ctaFiverr")}
                 </a>
               </div>
             </div>

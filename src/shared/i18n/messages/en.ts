@@ -24,6 +24,7 @@ export const en = {
   "hero.availability": "Graduate of FST Mohammedia, available now for a full-time role.",
   "hero.ctaProjects": "See projects",
   "hero.ctaCv": "Download CV",
+  "hero.ctaFiverr": "Hire on Fiverr",
   "hero.portraitAlt": "Portrait of Adama Komi",
 
   // About
