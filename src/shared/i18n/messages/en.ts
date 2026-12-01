@@ -47,10 +47,14 @@ export const en = {
   "projects.open": "Read more",
   "projects.close": "Close",
   "projects.work": "What I built",
+  "projects.architecture": "System architecture",
   "projects.stack": "Technologies",
+  "projects.access": "Code access",
 
   "projects.editalis.context": "Final-year internship · Atrait Technologies",
   "projects.editalis.summary": "SaaS platform that automatically analyses and formats manuscripts (.docx) and figures according to scientific journal guidelines.",
+  "projects.editalis.access": "Private codebase — company project (final-year internship)",
+  "projects.editalis.accessCta": "Discuss the architecture",
   "projects.editalis.work.0.title": "Backend and background processing",
   "projects.editalis.work.0.text": "Backend architecture and REST API with FastAPI. File ingestion, parsing and validation as background tasks with Celery and Redis.",
   "projects.editalis.work.1.title": "AI recommendations",
@@ -62,6 +66,8 @@ export const en = {
 
   "projects.parkour.context": "Academic project · FST Mohammedia",
   "projects.parkour.summary": "Cross-platform mobile app that tracks physical activity by GPS and turns it into challenges, leaderboards and badges.",
+  "projects.parkour.access": "Private repository — academic project",
+  "projects.parkour.accessCta": "Demo or code walkthrough on request",
   "projects.parkour.work.0.title": "GPS tracking and sensors",
   "projects.parkour.work.0.text": "Background geolocation (Expo Location, Task Manager), live route drawing with MapLibre, step counting from the accelerometer.",
   "projects.parkour.work.1.title": "Real time",
@@ -73,6 +79,8 @@ export const en = {
 
   "projects.queueclock.context": "Academic project · FST Mohammedia",
   "projects.queueclock.summary": "Real-time virtual queue system: a mobile app for customers, web admin portals and a modular API, in a single monorepo.",
+  "projects.queueclock.access": "Private repository — academic project",
+  "projects.queueclock.accessCta": "Demo or code walkthrough on request",
   "projects.queueclock.work.0.title": "Backend and concurrency",
   "projects.queueclock.work.0.text": "NestJS API, PostgreSQL through Prisma. Transactional locks and SQL index constraints to secure counter sessions.",
   "projects.queueclock.work.1.title": "Real time",

@@ -1,0 +1,76 @@
+vars: {
+  d2-config: {
+    theme-id: 200
+    layout-engine: elk
+    pad: 16
+    theme-overrides: {
+      N1: "#f4efe5"
+      N2: "#c7c1b4"
+      N3: "#7c88a6"
+      N4: "#465475"
+      N5: "#24304d"
+      N6: "#1d2842"
+      N7: "transparent"
+      B1: "#8592b0"
+      B2: "#6b7896"
+      B3: "#354363"
+      B4: "#232f4c"
+      B5: "#1b253e"
+      B6: "#161f36"
+      AA2: "#8592b0"
+      AA4: "#232f4c"
+      AA5: "#1b253e"
+      AB4: "#232f4c"
+      AB5: "#1b253e"
+    }
+  }
+}
+direction: right
+
+monorepo: "Turborepo Monorepo" {
+  style.stroke-dash: 3
+
+  clients: "Clients & SDK partagés" {
+    mobile: "App Expo\nHors-ligne résilient"
+    portals: "3 portails React\nvisitor · institution · admin"
+  }
+
+  api: "NestJS 11 · Prisma\nVerrous & guichets" {
+    style.stroke: "#e06040"
+  style.stroke-width: 2
+  style.fill: "#263454"
+  }
+
+  clients.mobile -> api: "WS / REST" {
+    style.stroke: "#e06040"
+  style.font-color: "#f4efe5"
+  style.stroke-width: 2
+  }
+  clients.portals -> api: "REST / SDK"
+}
+
+infra: "Data & Realtime" {
+  style.stroke-dash: 3
+
+  db: "PostgreSQL\nVerrous & index SQL" {
+    shape: cylinder
+  }
+
+  redis: "Redis · Socket.io\nAdaptateur pub/sub" {
+    shape: queue
+  }
+
+  bull: "BullMQ Workers\nGéo-conflits tickets" {
+    shape: queue
+  }
+}
+
+monorepo.api -> infra.db: "transactions"
+monorepo.api -> infra.redis: "pub/sub" {
+  style.stroke: "#e06040"
+  style.font-color: "#f4efe5"
+  style.stroke-width: 2
+}
+monorepo.api -> infra.bull: "jobs async" {
+  style.stroke-dash: 3
+}

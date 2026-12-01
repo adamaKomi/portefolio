@@ -47,10 +47,14 @@ export const fr = {
   "projects.open": "Lire le détail",
   "projects.close": "Refermer",
   "projects.work": "Ce que j'ai réalisé",
+  "projects.architecture": "Architecture système",
   "projects.stack": "Technologies",
+  "projects.access": "Accès au code",
 
   "projects.editalis.context": "Stage de fin d'études · Atrait Technologies",
   "projects.editalis.summary": "Plateforme SaaS qui analyse et met en forme automatiquement les manuscrits (.docx) et les figures selon les consignes des revues scientifiques.",
+  "projects.editalis.access": "Code privé — projet d'entreprise (stage PFE)",
+  "projects.editalis.accessCta": "Discuter de l'architecture",
   "projects.editalis.work.0.title": "Backend et traitements asynchrones",
   "projects.editalis.work.0.text": "Architecture backend et API REST avec FastAPI. Ingestion, parsing et validation des fichiers en tâches de fond avec Celery et Redis.",
   "projects.editalis.work.1.title": "Recommandation par IA",
@@ -62,6 +66,8 @@ export const fr = {
 
   "projects.parkour.context": "Projet académique · FST Mohammedia",
   "projects.parkour.summary": "Application mobile cross-platform qui suit les activités physiques par GPS et les transforme en défis, classements et badges.",
+  "projects.parkour.access": "Dépôt privé — projet académique",
+  "projects.parkour.accessCta": "Démo ou revue de code sur demande",
   "projects.parkour.work.0.title": "Suivi GPS et capteurs",
   "projects.parkour.work.0.text": "Géolocalisation en arrière-plan (Expo Location, Task Manager), tracé de l'itinéraire en direct avec MapLibre, comptage des pas via l'accéléromètre.",
   "projects.parkour.work.1.title": "Temps réel",
@@ -73,6 +79,8 @@ export const fr = {
 
   "projects.queueclock.context": "Projet académique · FST Mohammedia",
   "projects.queueclock.summary": "Système de files d'attente virtuelles en temps réel : une application mobile pour les clients, des portails web d'administration et une API modulaire, réunis dans un monorepo.",
+  "projects.queueclock.access": "Dépôt privé — projet académique",
+  "projects.queueclock.accessCta": "Démo ou revue de code sur demande",
   "projects.queueclock.work.0.title": "Backend et concurrence",
   "projects.queueclock.work.0.text": "API NestJS, PostgreSQL via Prisma. Verrous transactionnels et contraintes d'index SQL pour sécuriser les sessions de guichet.",
   "projects.queueclock.work.1.title": "Temps réel",

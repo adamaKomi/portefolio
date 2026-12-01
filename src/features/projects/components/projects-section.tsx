@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { Container, SectionHead } from "@/shared/ui";
-import { useT } from "@/shared/i18n";
+import { useLanguage, useT } from "@/shared/i18n";
 import { cn } from "@/lib/utils";
 import { isProjectSlug, projects, type Project } from "../data/projects";
+import { ProjectArchitecture } from "./project-architecture";
 
 /**
  * Projets en bloc inversé (encre sur papier ↔ papier sur encre).
@@ -57,7 +59,7 @@ interface ProjectRowProps {
 }
 
 function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
-  const t = useT();
+  const { t, locale } = useLanguage();
   const detailsId = `${project.slug}-details`;
 
   return (
@@ -115,8 +117,29 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
                   </div>
                 ))}
               </dl>
-              <p className="mt-12 label-caps text-primary">{t("projects.stack")}</p>
-              <p className="mt-3 font-mono text-sm leading-relaxed">{project.tech.join("  ·  ")}</p>
+              <p className="mt-12 label-caps text-primary">{t("projects.architecture")}</p>
+              <ProjectArchitecture slug={project.slug} locale={locale} />
+
+              <div className="mt-12 grid gap-10 border-t border-background/20 pt-8 md:grid-cols-2 md:gap-16">
+                <div>
+                  <p className="label-caps text-primary">{t("projects.stack")}</p>
+                  <p className="mt-3 font-mono text-sm leading-relaxed">{project.tech.join("  ·  ")}</p>
+                </div>
+                <div>
+                  <p className="label-caps text-primary">{t("projects.access")}</p>
+                  <p className="mt-3 flex items-center gap-2 text-sm opacity-80">
+                    <Lock className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                    <span>{t(project.accessKey)}</span>
+                  </p>
+                  <a
+                    href="#contact"
+                    className="link-spot mt-3 inline-flex items-center gap-1 text-sm font-medium"
+                  >
+                    {t(project.accessCtaKey)}
+                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

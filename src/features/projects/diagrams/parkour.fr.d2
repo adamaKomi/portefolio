@@ -1,0 +1,66 @@
+vars: {
+  d2-config: {
+    theme-id: 200
+    layout-engine: elk
+    pad: 16
+    theme-overrides: {
+      N1: "#f4efe5"
+      N2: "#c7c1b4"
+      N3: "#7c88a6"
+      N4: "#465475"
+      N5: "#24304d"
+      N6: "#1d2842"
+      N7: "transparent"
+      B1: "#8592b0"
+      B2: "#6b7896"
+      B3: "#354363"
+      B4: "#232f4c"
+      B5: "#1b253e"
+      B6: "#161f36"
+      AA2: "#8592b0"
+      AA4: "#232f4c"
+      AA5: "#1b253e"
+      AB4: "#232f4c"
+      AB5: "#1b253e"
+    }
+  }
+}
+direction: right
+
+mobile: "React Native · Expo\nGPS, MapLibre, Redux"
+
+api: "NestJS 11" {
+  style.stroke-dash: 3
+
+  gateway: "Socket.io Gateway\nValidation anti-dérive" {
+    style.stroke: "#e06040"
+  style.stroke-width: 2
+  style.fill: "#263454"
+  }
+
+  modules: "Modules métier\ntracking, gamification, auth"
+
+  gateway -> modules
+}
+
+services: "Persistance & Push" {
+  style.stroke-dash: 3
+  db: "PostgreSQL\nTypeORM · Migrations" {
+    shape: cylinder
+  }
+  fcm: "Firebase Admin SDK\nNotifications push" {
+    shape: cloud
+  }
+}
+
+mobile -> api.gateway: "Socket.io (GPS)" {
+  style.stroke: "#e06040"
+  style.font-color: "#f4efe5"
+  style.stroke-width: 2
+}
+api.modules -> services.db: "TypeORM"
+api.modules -> services.fcm: "FCM" {
+  style.stroke: "#e06040"
+  style.font-color: "#f4efe5"
+  style.stroke-width: 2
+}
