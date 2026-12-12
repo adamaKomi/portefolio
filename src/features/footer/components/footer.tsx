@@ -1,12 +1,30 @@
 "use client";
 
+import * as React from "react";
 import { profile, socials } from "@/shared/constants/profile";
 import { Container } from "@/shared/ui";
-import { useT } from "@/shared/i18n";
+import { useLanguage } from "@/shared/i18n";
+
+function formatLocalTime(locale: "fr" | "en"): string {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", {
+    timeZone: "Africa/Casablanca",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date());
+}
 
 /** Pied de page en colophon, comme à la dernière page d'une revue. */
 export function Footer({ email }: { email: string }) {
-  const t = useT();
+  const { t, locale } = useLanguage();
+  const [localTime, setLocalTime] = React.useState<string>("");
+
+  React.useEffect(() => {
+    const update = () => setLocalTime(formatLocalTime(locale));
+    update();
+    const id = window.setInterval(update, 30_000);
+    return () => window.clearInterval(id);
+  }, [locale]);
 
   const links = [
     ...socials.map((s) => ({ label: s.name, href: s.href })),
@@ -44,6 +62,7 @@ export function Footer({ email }: { email: string }) {
         </div>
         <p className="pb-10 label-caps opacity-60">
           © {new Date().getFullYear()} · {t("common.location")}
+          {localTime ? ` · ${localTime}` : ""}
         </p>
       </Container>
     </footer>

@@ -133,6 +133,8 @@ export const fr = {
   "contact.headline": "Écrivez-moi.",
   "contact.lead": "Pour un poste, un projet ou une simple question.",
   "contact.response": "Je réponds en général sous 24 heures.",
+  "contact.copyEmail": "Copier",
+  "contact.copiedEmail": "Copié",
   "contact.cv": "CV (PDF)",
   "contact.formTitle": "Ou laissez un message",
   "contact.field.name": "Nom",

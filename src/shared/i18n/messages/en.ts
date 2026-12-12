@@ -133,6 +133,8 @@ export const en = {
   "contact.headline": "Write to me.",
   "contact.lead": "About a role, a project or just a question.",
   "contact.response": "I usually reply within 24 hours.",
+  "contact.copyEmail": "Copy",
+  "contact.copiedEmail": "Copied",
   "contact.cv": "CV (PDF)",
   "contact.formTitle": "Or leave a message",
   "contact.field.name": "Name",

@@ -3,12 +3,12 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container, SectionHead } from "@/shared/ui";
 import { useLanguage } from "@/shared/i18n";
 import { formatPostDate, isPostSlug, posts } from "../data/posts";
 
-/** Les articles présentés comme une table des matières, avec points de conduite. */
+/** Sommaire éditorial 2 colonnes aligné sur l'axe de 13rem. */
 export function Blog() {
   const { t, locale } = useLanguage();
   const router = useRouter();
@@ -25,44 +25,47 @@ export function Blog() {
     <section id="blog" data-section-id="blog">
       <Container className="py-section">
         <SectionHead label={t("blog.title")} />
-        <ol className="mt-10 md:mt-12">
+        <ol className="group/list mt-10 md:mt-14">
           {posts.map((post) => (
-            <li key={post.slug} className="border-b border-border">
+            <li
+              key={post.slug}
+              className="border-t border-border transition-opacity duration-200 last:border-b md:group-hover/list:opacity-50 md:hover:!opacity-100"
+            >
               <Link
                 href={`/blog/${post.slug}`}
-                className="group -mx-4 block w-[calc(100%+2rem)] px-4 py-8 text-left transition-colors hover:bg-foreground/[0.03] sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 md:py-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                className="group grid gap-x-8 gap-y-2 py-7 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring md:grid-cols-[13rem_minmax(0,1fr)_auto] md:items-baseline md:py-9"
               >
-                <span className="flex items-baseline gap-4">
-                  <span className="min-w-0 font-display text-statement group-hover:italic">
-                    {t(`blog.${post.i18nKey}.title`)}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="hidden min-w-8 flex-1 border-b-2 border-dotted border-current opacity-30 transition-all group-hover:border-primary group-hover:opacity-75 sm:block"
-                  />
-                  <span className="hidden shrink-0 font-mono text-xs text-muted-foreground sm:block">
-                    {t("blog.readingTime", { n: post.readingTime })}
-                  </span>
-                </span>
-                <span className="mt-3 block max-w-2xl text-muted-foreground text-pretty">
-                  <time dateTime={post.date} className="font-mono text-xs text-primary">
+                <span className="flex flex-wrap items-baseline gap-x-2 font-mono text-xs md:flex-col md:gap-y-1">
+                  <time dateTime={post.date} className="text-primary">
                     {formatPostDate(post.date, locale)}
                   </time>
-                  <span className="mx-2 sm:hidden">·</span>
-                  <span className="font-mono text-xs sm:hidden">
+                  <span aria-hidden="true" className="text-muted-foreground/50 md:hidden">
+                    ·
+                  </span>
+                  <span className="text-muted-foreground">
                     {t("blog.readingTime", { n: post.readingTime })}
                   </span>
-                  <span className="mt-2 block leading-relaxed">{t(`blog.${post.i18nKey}.excerpt`)}</span>
                 </span>
-                <span className="mt-4 inline-flex items-center gap-1.5 label-caps text-primary">
-                  <span className="underline decoration-primary/45 underline-offset-4 transition-all group-hover:decoration-primary group-hover:decoration-2">
-                    {t("blog.read")}
+
+                <span className="min-w-0">
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="font-display text-statement group-hover:italic">
+                      {t(`blog.${post.i18nKey}.title`)}
+                    </span>
+                    <ArrowUpRight
+                      className="mt-1 size-5 shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:hidden"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <ArrowRight
-                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
+                  <span className="mt-2.5 block max-w-2xl leading-relaxed text-muted-foreground text-pretty">
+                    {t(`blog.${post.i18nKey}.excerpt`)}
+                  </span>
                 </span>
+
+                <ArrowUpRight
+                  className="hidden size-5 shrink-0 text-muted-foreground transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary md:block"
+                  aria-hidden="true"
+                />
               </Link>
             </li>
           ))}
