@@ -20,7 +20,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? t("nav.themeLight") : t("nav.themeDark")}
-      className="text-muted-foreground hover:text-foreground"
+      className="cursor-pointer rounded-none text-muted-foreground hover:text-foreground"
     >
       {isDark ? <Sun /> : <Moon />}
     </Button>
