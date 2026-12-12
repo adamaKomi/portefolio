@@ -1,10 +1,5 @@
 /**
- * Blog posts — structured TypeScript data.
- *
- * Chaque article est un ensemble de "blocs de contenu" typés, rendus
- * ensuite par <ContentRenderer />. On évite ainsi la lourdeur d'un setup
- * MDX complet tout en gardant un rendu riche (titres, paragraphes,
- * extraits de code, listes), en français et en anglais.
+ * Articles techniques du portfolio (données structurées FR/EN).
  */
 
 import type { Locale } from "@/shared/i18n";
@@ -23,27 +18,21 @@ export interface BlogPost {
   readingTime: number; // minutes
   tags: string[];
   category: string;
-  /** Mot-clé mis en avant dans le titre de l'overlay (rendu text-gradient). */
   highlightKeyword?: string;
-  /**
-   * Clé i18n ("a1" | "a2" | "a3") utilisée pour résoudre les traductions
-   * du titre, de l'extrait et de la catégorie via t(`blog.${i18nKey}.title`), etc.
-   * Le titre/excerpt/category locaux servent de fallback SSR.
-   */
   i18nKey: "a1" | "a2" | "a3";
   content: Record<Locale, ContentBlock[]>;
 }
 
 /* ----------------------------------------------------------
- * Post 1 — Clean Architecture en Node.js
+ * Post 1 : Clean Architecture en Node.js
  * ---------------------------------------------------------- */
 const cleanArchitecturePost: BlogPost = {
   slug: "clean-architecture-nodejs",
   title: "Clean Architecture en Node.js : séparer le métier du framework",
   excerpt:
-    "Pourquoi isoler votre logique métier des détails techniques change tout — et comment le faire concrètement avec NestJS.",
+    "Pourquoi isoler la logique métier des détails techniques, et comment le faire concrètement avec NestJS.",
   date: "2024-11-15",
-  readingTime: 8,
+  readingTime: 6,
   tags: ["Architecture", "NestJS", "DDD"],
   category: "Architecture",
   highlightKeyword: "métier",
@@ -52,344 +41,366 @@ const cleanArchitecturePost: BlogPost = {
     fr: [
       {
         type: "paragraph",
-        text: "Combien de fois ai-je vu une base de code Node.js devenue impossible à maintenir après 18 mois ? Le coupable est presque toujours le même : la logique métier est mélangée avec les détails du framework, les ORM, les validateurs, les contrôleurs HTTP. Changer de bibliothèque devient une chirurgie à cœur ouvert. La Clean Architecture propose une autre voie : inverser les dépendances pour que le métier reste pur, indépendant, testable.",
+        text: "Sur un backend NestJS, on a vite fait de tout mettre dans les services injectables : les requêtes Prisma, les exceptions HTTP, les DTO et les règles métier au milieu. Au début, ça avance vite. Dès qu'une règle évolue ou qu'on veut écrire un test unitaire sans démarrer toute la base PostgreSQL, chaque fichier tire la moitié du framework avec lui.",
       },
       {
         type: "heading",
-        text: "Le principe : inverser la flèche des dépendances",
+        text: "Sortir les règles métier du framework",
       },
       {
         type: "paragraph",
-        text: "Dans une architecture classique, le domaine dépend de l'infrastructure (la DB, le framework). Dans une Clean Architecture, c'est l'inverse : l'infrastructure dépend du domaine, via des interfaces. Le cœur métier ne sait rien de NestJS, de PostgreSQL ou de Redis — il ne connaît que des contrats abstraits.",
+        text: "Sur QueueClock, la gestion d'un ticket de file d'attente comporte des transitions strictes : un ticket en attente peut être appelé sur un guichet, un ticket expiré ou annulé ne peut plus repasser en cours, et une dérogation change sa priorité. Garder ces règles dans une classe TypeScript pure, sans décorateur NestJS ni client Prisma, permet de les lire et de les tester directement.",
       },
       {
         type: "code",
         language: "typescript",
-        code: `// domain/entities/invoice.ts — pur, zéro dépendance framework
-export class Invoice {
+        code: `// domain/entities/queue-ticket.ts
+export type TicketStatus = "waiting" | "called" | "served" | "cancelled" | "expired";
+
+export class QueueTicket {
   constructor(
     public readonly id: string,
-    public readonly customerId: string,
-    public amount: number,
-    public status: InvoiceStatus = "draft",
-    public readonly issuedAt: Date = new Date(),
+    public readonly queueId: string,
+    public status: TicketStatus = "waiting",
+    public counterId: string | null = null,
+    public calledAt: Date | null = null,
   ) {}
 
-  /** Règle métier : une facture payée ne peut plus être modifiée. */
-  markAsPaid(): void {
-    if (this.status === "paid") {
-      throw new Error("La facture est déjà payée.");
+  callToCounter(counterId: string, now: Date): void {
+    if (this.status !== "waiting") {
+      throw new Error(\`Impossible d'appeler un ticket au statut "\${this.status}".\`);
     }
-    this.status = "paid";
+    this.status = "called";
+    this.counterId = counterId;
+    this.calledAt = now;
   }
 
-  /** Règle métier : une facture en retard expose des pénalités. */
-  computeLatePenalty(rate: number): number {
-    if (this.status !== "overdue") return 0;
-    return Math.round(this.amount * rate * 100) / 100;
+  markServed(): void {
+    if (this.status !== "called") {
+      throw new Error("Seul un ticket appelé peut être clôturé.");
+    }
+    this.status = "served";
+  }
+
+  expireIfStale(now: Date, graceWindowMs: number): boolean {
+    if (this.status !== "called" || !this.calledAt) return false;
+    if (now.getTime() - this.calledAt.getTime() < graceWindowMs) return false;
+    this.status = "expired";
+    return true;
   }
 }
 
-export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue";
-
-// domain/ports/invoice.repository.ts — un port, pas d'implémentation
-export interface InvoiceRepository {
-  findById(id: string): Promise<Invoice | null>;
-  save(invoice: Invoice): Promise<void>;
+// domain/ports/ticket.repository.ts
+export interface TicketRepository {
+  findById(id: string): Promise<QueueTicket | null>;
+  save(ticket: QueueTicket): Promise<void>;
 }`,
       },
       {
         type: "paragraph",
-        text: "Ce fichier ne dépend de rien d'autre que de TypeScript. On peut le tester en isolation, le réutiliser dans un CLI, un batch, une API HTTP ou un job cron. La règle d'or : si vous supprimez le fichier NestJS demain, le domaine doit encore compiler.",
+        text: "Dans NestJS, le module d'infrastructure fournit ensuite l'adaptateur Prisma qui implémente TicketRepository. Le cas d'usage dépend de l'interface, jamais de l'ORM. On peut tester l'expiration ou le rappel d'un ticket en quelques millisecondes avec un dépôt en mémoire, et réutiliser exactement la même entité dans un contrôleur HTTP comme dans un worker BullMQ.",
       },
       {
         type: "heading",
-        text: "Les bénéfices concrets en production",
+        text: "Les vrais compromis à accepter",
+      },
+      {
+        type: "paragraph",
+        text: "Cette séparation a un coût réel : plus de fichiers, du mapping entre les modèles Prisma et les entités du domaine, et un peu de câblage d'injection dans les modules NestJS. L'appliquer aveuglément partout ralentit l'équipe pour rien.",
       },
       {
         type: "list",
         items: [
-          "Tests unitaires instantanés : plus aucun mock de base de données pour tester une règle métier.",
-          "Évolution sans dette : changer d'ORM (TypeORM → Prisma) ne touche que la couche infrastructure.",
-          "Lisibilité : un nouveau développeur lit le domaine pour comprendre le métier, pas la plomberie.",
-          "Réutilisation : le même domaine peut servir une API REST, un job batch, ou un CLI interne.",
-          "Confiance : les règles métier sont centralisées et explicites, pas dispersées dans des services.",
+          "Utile sur les modules à règles denses (sessions de guichet, transitions de ticket, validation de parcours) où un bug métier coûte cher.",
+          "Inutile sur un CRUD d'administration simple (lister des établissements, éditer un libellé) : un service NestJS + Prisma direct y est plus lisible.",
+          "Indispensable d'éviter les abstractions vides : si une interface ne sert qu'à masquer une requête SQL complexe de reporting, mieux vaut écrire la requête directement côté lecture.",
         ],
       },
       {
         type: "paragraph",
-        text: "La Clean Architecture n'est pas une mode académique, c'est un investissement : une nouvelle fonctionnalité métier s'ajoute sans toucher aux contrôleurs HTTP, et le framework redevient un détail.",
+        text: "Le bon critère reste pragmatique : isoler le cœur où vivent les invariants métier, et laisser le reste simple.",
       },
     ],
     en: [
       {
         type: "paragraph",
-        text: "How many times have I seen a Node.js codebase become impossible to maintain after 18 months? The culprit is almost always the same: business logic is tangled with framework details, ORMs, validators, and HTTP controllers. Swapping a library turns into open-heart surgery. Clean Architecture offers another path: invert dependencies so the domain stays pure, independent, and testable.",
+        text: "In a NestJS backend, it is easy to drop everything into injectable services: Prisma queries, HTTP exceptions, DTOs, and domain rules all in the same method. It feels fast at first. The moment a rule changes or you want a unit test without booting PostgreSQL, every file drags half the framework along with it.",
       },
       {
         type: "heading",
-        text: "The principle: invert the dependency arrow",
+        text: "Keeping domain rules out of the framework",
       },
       {
         type: "paragraph",
-        text: "In a traditional layered app, the domain depends on infrastructure (the database, the framework). In Clean Architecture, it is the other way around: infrastructure depends on the domain through interfaces. The core domain knows nothing about NestJS, PostgreSQL, or Redis—only abstract contracts.",
+        text: "In QueueClock, a queue ticket follows strict state transitions: a waiting ticket can be called to a counter, an expired or cancelled ticket cannot re-enter the line, and an override changes its priority. Putting those checks inside a plain TypeScript class, free of NestJS decorators or Prisma types, makes the rules obvious to read and trivial to test.",
       },
       {
         type: "code",
         language: "typescript",
-        code: `// domain/entities/invoice.ts — pure, zero framework dependencies
-export class Invoice {
+        code: `// domain/entities/queue-ticket.ts
+export type TicketStatus = "waiting" | "called" | "served" | "cancelled" | "expired";
+
+export class QueueTicket {
   constructor(
     public readonly id: string,
-    public readonly customerId: string,
-    public amount: number,
-    public status: InvoiceStatus = "draft",
-    public readonly issuedAt: Date = new Date(),
+    public readonly queueId: string,
+    public status: TicketStatus = "waiting",
+    public counterId: string | null = null,
+    public calledAt: Date | null = null,
   ) {}
 
-  /** Business rule: a paid invoice can no longer be modified. */
-  markAsPaid(): void {
-    if (this.status === "paid") {
-      throw new Error("Invoice is already paid.");
+  callToCounter(counterId: string, now: Date): void {
+    if (this.status !== "waiting") {
+      throw new Error(\`Cannot call a ticket in status "\${this.status}".\`);
     }
-    this.status = "paid";
+    this.status = "called";
+    this.counterId = counterId;
+    this.calledAt = now;
   }
 
-  /** Business rule: an overdue invoice incurs late penalties. */
-  computeLatePenalty(rate: number): number {
-    if (this.status !== "overdue") return 0;
-    return Math.round(this.amount * rate * 100) / 100;
+  markServed(): void {
+    if (this.status !== "called") {
+      throw new Error("Only a called ticket can be marked as served.");
+    }
+    this.status = "served";
+  }
+
+  expireIfStale(now: Date, graceWindowMs: number): boolean {
+    if (this.status !== "called" || !this.calledAt) return false;
+    if (now.getTime() - this.calledAt.getTime() < graceWindowMs) return false;
+    this.status = "expired";
+    return true;
   }
 }
 
-export type InvoiceStatus = "draft" | "sent" | "paid" | "overdue";
-
-// domain/ports/invoice.repository.ts — a port, not an implementation
-export interface InvoiceRepository {
-  findById(id: string): Promise<Invoice | null>;
-  save(invoice: Invoice): Promise<void>;
+// domain/ports/ticket.repository.ts
+export interface TicketRepository {
+  findById(id: string): Promise<QueueTicket | null>;
+  save(ticket: QueueTicket): Promise<void>;
 }`,
       },
       {
         type: "paragraph",
-        text: "This file depends on nothing but TypeScript. It can be unit-tested in isolation and reused in a CLI, a batch worker, an HTTP API, or a cron job. The golden rule: if you delete NestJS tomorrow, the domain must still compile.",
+        text: "In NestJS, the infrastructure module binds a Prisma adapter to TicketRepository. The use case only imports the interface, never the ORM. Testing ticket expiration or counter transitions runs in milliseconds with an in-memory map, and the same entity works identically inside an HTTP controller and a BullMQ worker.",
       },
       {
         type: "heading",
-        text: "Concrete benefits in production",
+        text: "The actual trade-offs",
+      },
+      {
+        type: "paragraph",
+        text: "This boundary comes with real overhead: extra files, mapping between Prisma records and domain entities, and provider wiring in NestJS modules. Enforcing it on every endpoint slows development down without paying back.",
       },
       {
         type: "list",
         items: [
-          "Instant unit tests: no database mocks needed to verify a business rule.",
-          "Low-debt evolution: migrating ORMs (TypeORM → Prisma) only touches the infrastructure layer.",
-          "Readability: a new engineer reads the domain to understand the business, not the plumbing.",
-          "Reusability: the same domain can power a REST API, a batch job, or an internal CLI.",
-          "Confidence: business rules are centralised and explicit instead of scattered across services.",
+          "Worth the effort on rule-heavy modules (counter sessions, ticket transitions, route validation) where a subtle state bug breaks operations.",
+          "Unnecessary on basic admin CRUD (listing institutions, updating labels), where a straightforward NestJS + Prisma service is easier to maintain.",
+          "Avoid hollow abstractions for reporting queries: read-only aggregations belong directly in SQL or Prisma rather than behind a generic repository.",
         ],
       },
       {
         type: "paragraph",
-        text: "Clean Architecture is not an academic fad, it is an investment: a new business capability can be added without touching HTTP controllers, and the framework goes back to being an implementation detail.",
+        text: "A practical rule works best: isolate the core where invariants actually live, and keep everything around it direct.",
       },
     ],
   },
 };
 
 /* ----------------------------------------------------------
- * Post 2 — WebSockets + Redis
+ * Post 2 : WebSockets + Redis
  * ---------------------------------------------------------- */
 const websocketsPost: BlogPost = {
   slug: "websockets-redis-temps-reel",
-  title: "WebSockets + Redis : scaler le temps réel horizontalement",
+  title: "WebSockets et Redis : faire passer le temps réel à l'échelle",
   excerpt:
-    "Comment Redis pub/sub permet de synchroniser des milliers de clients temps réel à travers plusieurs instances backend.",
+    "Comment Redis pub/sub synchronise des clients temps réel répartis sur plusieurs instances backend.",
   date: "2024-10-02",
-  readingTime: 10,
+  readingTime: 7,
   tags: ["Temps réel", "Redis", "WebSockets"],
   category: "Systèmes distribués",
-  highlightKeyword: "horizontalement",
+  highlightKeyword: "échelle",
   i18nKey: "a2",
   content: {
     fr: [
       {
         type: "paragraph",
-        text: "Le temps réel est séduisant tant qu'il tourne sur un seul serveur. Le jour où vous ajoutez une deuxième instance, tout s'effondre : un client connecté à l'instance A ne recevra jamais le message publié par l'instance B. La solution canonique ? Un canal de synchronisation partagé entre toutes les instances — et Redis pub/sub est l'outil le plus simple pour le faire.",
+        text: "Sur un seul processus Node.js, Socket.io garde en mémoire la liste des sockets abonnés à chaque salle (room). Quand un guichet appelle le ticket suivant, un simple emit diffuse la mise à jour à tout le monde. Dès qu'on lance une deuxième instance backend derrière un load balancer, cette table en mémoire se retrouve coupée en deux : un visiteur connecté sur l'instance A ne reçoit jamais un appel déclenché sur l'instance B.",
       },
       {
         type: "heading",
-        text: "Le pattern : chaque instance subscribe, chaque instance publish",
+        text: "Synchroniser les salles avec @socket.io/redis-adapter",
       },
       {
         type: "paragraph",
-        text: "L'idée : toutes les instances backend se connectent au même Redis. Quand une instance reçoit un événement métier (une file qui avance, une notification à pousser), elle publie sur un canal Redis. Toutes les instances — y compris celle qui a publié — reçoivent le message et le diffusent à leurs clients WebSocket locaux. Redis devient le bus de message qui rend le cluster transparent pour les clients.",
+        text: "Sur QueueClock, plutôt que de bricoler un routage manuel entre instances, on branche l'adaptateur officiel @socket.io/redis-adapter sur deux clients ioredis (un pour publier, un pour écouter). Le code métier dans le gateway ne change pas : il continue d'émettre vers une room queue:<id>, et Redis relaie le paquet à toutes les instances pour qu'elles diffusent à leurs sockets locaux.",
       },
       {
         type: "code",
         language: "typescript",
-        code: `// realtime/queue.gateway.ts — NestJS WebSocket Gateway
-import {
-  WebSocketGateway,
-  SubscribeMessage,
-  MessageBody,
-  ConnectedSocket,
-} from "@nestjs/websockets";
-import { RedisService } from "./redis.service";
+        code: `// realtime/redis-io.adapter.ts
+import { IoAdapter } from "@nestjs/platform-socket.io";
+import { createAdapter } from "@socket.io/redis-adapter";
+import Redis from "ioredis";
+import type { ServerOptions } from "socket.io";
 
-@WebSocketGateway({ namespace: "/queue", cors: true })
-export class QueueGateway {
-  // Map locale : quel socket écoute quelle file.
-  private subscriptions = new Map<string, Set<string>>(); // queueId -> socketIds
+export class RedisIoAdapter extends IoAdapter {
+  private adapterConstructor!: ReturnType<typeof createAdapter>;
 
-  constructor(private readonly redis: RedisService) {
-    // On écoute le canal global "queue:events".
-    // Chaque instance reçoit les messages, y compris celles qui ont publié.
-    this.redis.subscribe("queue:events", (payload) => {
-      const { queueId, event } = payload;
-      const sockets = this.subscriptions.get(queueId) ?? new Set();
-      for (const socketId of sockets) {
-        this.server.to(socketId).emit("queue:event", event);
-      }
-    });
+  async connectToRedis(redisUrl: string): Promise<void> {
+    const pubClient = new Redis(redisUrl);
+    const subClient = pubClient.duplicate();
+    await Promise.all([pubClient.ping(), subClient.ping()]);
+    this.adapterConstructor = createAdapter(pubClient, subClient);
   }
 
-  /** Un client rejoint une file : on l'enregistre localement. */
-  @SubscribeMessage("subscribe")
-  handleSubscribe(
+  override createIOServer(port: number, options?: ServerOptions) {
+    const server = super.createIOServer(port, options);
+    server.adapter(this.adapterConstructor);
+    return server;
+  }
+}
+
+// realtime/queue.gateway.ts
+@WebSocketGateway({ namespace: "/queue" })
+export class QueueGateway {
+  @WebSocketServer()
+  server!: Server;
+
+  @SubscribeMessage("queue:join")
+  handleJoin(
     @MessageBody() { queueId }: { queueId: string },
     @ConnectedSocket() client: Socket,
   ) {
-    if (!this.subscriptions.has(queueId)) {
-      this.subscriptions.set(queueId, new Set());
-    }
-    this.subscriptions.get(queueId)!.add(client.id);
+    client.join(\`queue:\${queueId}\`);
   }
 
-  /** Quand une file avance, on publie sur Redis — pas besoin de savoir
-   *  quels clients sont connectés ni sur quelle instance. */
-  async advanceQueue(queueId: string, nextTicket: string) {
-    await this.redis.publish("queue:events", {
-      queueId,
-      event: { type: "called", ticket: nextTicket, at: Date.now() },
+  emitTicketCalled(queueId: string, ticketNumber: string, counterLabel: string) {
+    this.server.to(\`queue:\${queueId}\`).emit("ticket:called", {
+      ticketNumber,
+      counterLabel,
+      at: Date.now(),
     });
   }
 }`,
       },
       {
+        type: "heading",
+        text: "Ce que Redis pub/sub ne règle pas",
+      },
+      {
         type: "paragraph",
-        text: "Le point crucial : la méthode advanceQueue ne sait pas quels clients écouter. Elle publie aveuglément sur Redis, et chaque instance répartit ensuite le message vers ses sockets locaux. La logique de routage est totalement décentralisée — Redis ne fait que diffuser, les instances font le fan-out final.",
+        text: "Redis pub/sub livre les messages au fil de l'eau, sans historique ni garantie de réception. Si un client mobile passe dans un ascenseur ou perd sa connexion 4G pendant trente secondes, il manque les événements émis entre-temps. S'appuyer uniquement sur les événements WebSocket crée vite des écrans désynchronisés.",
       },
       {
         type: "list",
         items: [
-          "Scalabilité horizontale : ajoutez des instances backend sans toucher au code métier.",
-          "Résilience : si une instance tombe, les autres continuent de diffuser.",
-          "Découplage : le code métier ne connaît que Redis, jamais la topologie du cluster.",
-          "Sticky sessions inutiles : un client peut atterrir sur n'importe quelle instance.",
-          "Observable : un seul canal Redis à monitorer pour voir tout le trafic temps réel.",
+          "À chaque reconnexion (événement connect côté Expo), l'application mobile recharge l'état courant du ticket via un endpoint REST avant de se réabonner à la room.",
+          "La source de vérité reste PostgreSQL : les événements Socket.io servent à pousser les mises à jour rapidement, jamais à reconstituer l'état complet.",
+          "Si le handshake Socket.io démarre en HTTP long-polling avant l'upgrade WebSocket, le load balancer a quand même besoin de sticky sessions (ou il faut forcer transports: ['websocket']).",
         ],
       },
       {
         type: "paragraph",
-        text: "Sur QueueClock, c'est l'adaptateur Redis de Socket.io qui propage les positions de file entre les instances. Redis pub/sub n'est pas un messaging system enterprise — pas de persistance, pas de retries — mais pour la diffusion temps réel stateless, c'est l'outil le plus rentable que je connaisse. Pour aller plus loin : Redis Streams si vous avez besoin de replay, ou Kafka si vous êtes à l'échelle d'un data platform.",
+        text: "Pour diffuser des positions de file et des temps d'attente estimés, ce couple adaptateur Redis + resynchronisation REST à la reconnexion reste simple à opérer et facile à déboguer. Si on a besoin de rejouer des événements manqués côté serveur, il faut passer sur Redis Streams ou un broker persistant.",
       },
     ],
     en: [
       {
         type: "paragraph",
-        text: "Real-time features feel effortless as long as everything runs on a single server. The day you spin up a second instance, everything breaks: a client connected to instance A will never receive an event published by instance B. The canonical fix? A shared synchronisation channel across all instances—and Redis pub/sub is the simplest tool for the job.",
+        text: "On a single Node.js process, Socket.io keeps every room subscription in local memory. When a counter calls the next ticket, one emit reaches every connected visitor. The moment you run a second backend instance behind a load balancer, that in-memory table splits in two: a visitor connected to instance A misses every event triggered on instance B.",
       },
       {
         type: "heading",
-        text: "The pattern: every instance subscribes, every instance publishes",
+        text: "Syncing rooms with @socket.io/redis-adapter",
       },
       {
         type: "paragraph",
-        text: "The idea is straightforward: every backend instance connects to the same Redis. When an instance handles a domain event (a queue moving forward, a notification to push), it publishes to a Redis channel. Every instance—including the publisher—receives the message and broadcasts it to its local WebSocket clients. Redis acts as the message bus that makes the cluster transparent to clients.",
+        text: "In QueueClock, instead of writing custom cross-node routing, we plug @socket.io/redis-adapter on top of two ioredis clients (one publisher, one subscriber). The gateway code stays identical: it emits to a room named queue:<id>, and Redis fans the packet out so every instance delivers it to its local sockets.",
       },
       {
         type: "code",
         language: "typescript",
-        code: `// realtime/queue.gateway.ts — NestJS WebSocket Gateway
-import {
-  WebSocketGateway,
-  SubscribeMessage,
-  MessageBody,
-  ConnectedSocket,
-} from "@nestjs/websockets";
-import { RedisService } from "./redis.service";
+        code: `// realtime/redis-io.adapter.ts
+import { IoAdapter } from "@nestjs/platform-socket.io";
+import { createAdapter } from "@socket.io/redis-adapter";
+import Redis from "ioredis";
+import type { ServerOptions } from "socket.io";
 
-@WebSocketGateway({ namespace: "/queue", cors: true })
-export class QueueGateway {
-  // Local map: which socket is listening to which queue.
-  private subscriptions = new Map<string, Set<string>>(); // queueId -> socketIds
+export class RedisIoAdapter extends IoAdapter {
+  private adapterConstructor!: ReturnType<typeof createAdapter>;
 
-  constructor(private readonly redis: RedisService) {
-    // Subscribe to the global "queue:events" channel.
-    // Every instance receives messages, including the one that published them.
-    this.redis.subscribe("queue:events", (payload) => {
-      const { queueId, event } = payload;
-      const sockets = this.subscriptions.get(queueId) ?? new Set();
-      for (const socketId of sockets) {
-        this.server.to(socketId).emit("queue:event", event);
-      }
-    });
+  async connectToRedis(redisUrl: string): Promise<void> {
+    const pubClient = new Redis(redisUrl);
+    const subClient = pubClient.duplicate();
+    await Promise.all([pubClient.ping(), subClient.ping()]);
+    this.adapterConstructor = createAdapter(pubClient, subClient);
   }
 
-  /** A client joins a queue: register it locally on this instance. */
-  @SubscribeMessage("subscribe")
-  handleSubscribe(
+  override createIOServer(port: number, options?: ServerOptions) {
+    const server = super.createIOServer(port, options);
+    server.adapter(this.adapterConstructor);
+    return server;
+  }
+}
+
+// realtime/queue.gateway.ts
+@WebSocketGateway({ namespace: "/queue" })
+export class QueueGateway {
+  @WebSocketServer()
+  server!: Server;
+
+  @SubscribeMessage("queue:join")
+  handleJoin(
     @MessageBody() { queueId }: { queueId: string },
     @ConnectedSocket() client: Socket,
   ) {
-    if (!this.subscriptions.has(queueId)) {
-      this.subscriptions.set(queueId, new Set());
-    }
-    this.subscriptions.get(queueId)!.add(client.id);
+    client.join(\`queue:\${queueId}\`);
   }
 
-  /** When a queue advances, publish to Redis — no need to know
-   *  which clients are connected or on which instance. */
-  async advanceQueue(queueId: string, nextTicket: string) {
-    await this.redis.publish("queue:events", {
-      queueId,
-      event: { type: "called", ticket: nextTicket, at: Date.now() },
+  emitTicketCalled(queueId: string, ticketNumber: string, counterLabel: string) {
+    this.server.to(\`queue:\${queueId}\`).emit("ticket:called", {
+      ticketNumber,
+      counterLabel,
+      at: Date.now(),
     });
   }
 }`,
       },
       {
+        type: "heading",
+        text: "What Redis pub/sub does not solve",
+      },
+      {
         type: "paragraph",
-        text: "The key point: advanceQueue does not know which clients are listening. It publishes blindly to Redis, and each instance fans the message out to its local sockets. Routing stays completely decentralised—Redis only broadcasts, while each node handles local delivery.",
+        text: "Redis pub/sub is fire-and-forget: there is no message log and no delivery guarantee. If a customer on mobile walks into an elevator or drops 4G for thirty seconds, those socket events are gone. Treating WebSocket events as the sole state source quickly leaves screens out of sync.",
       },
       {
         type: "list",
         items: [
-          "Horizontal scalability: add backend instances without changing business code.",
-          "Resilience: if one instance goes down, the remaining nodes keep broadcasting.",
-          "Decoupling: business logic only talks to Redis, never to cluster topology.",
-          "No sticky routing needed for broadcasts: a client can land on any instance.",
-          "Observability: a single Redis channel to inspect all live real-time traffic.",
+          "On every reconnect (the connect event in Expo), the mobile client fetches the current ticket snapshot over REST before rejoining the room.",
+          "PostgreSQL remains the source of truth: Socket.io pushes timely updates, while REST guarantees consistent recovery.",
+          "If Socket.io begins with HTTP long-polling before upgrading to WebSocket, the load balancer still needs sticky sessions unless you restrict transports to ['websocket'].",
         ],
       },
       {
         type: "paragraph",
-        text: "In QueueClock, the Socket.io Redis adapter propagates queue positions across instances. Redis pub/sub is not an enterprise message broker—there is no persistence or retry—but for stateless real-time fan-out, it offers the highest return for the least complexity. When you need replay, reach for Redis Streams; at data-platform scale, Kafka.",
+        text: "For broadcasting queue positions and wait-time estimates, pairing the Redis adapter with a REST resync on reconnect stays simple to run and easy to debug. When you actually need server-side replay, move up to Redis Streams or a persistent broker.",
       },
     ],
   },
 };
 
 /* ----------------------------------------------------------
- * Post 3 — DDD : modéliser le métier
+ * Post 3 : DDD : modéliser le métier
  * ---------------------------------------------------------- */
 const dddPost: BlogPost = {
   slug: "ddd-modeliser-le-metier",
   title: "Domain-Driven Design : modéliser le métier avant le code",
   excerpt:
-    "Ubiquitous language, bounded contexts, agrégats — les outils pour que votre code parle le langage du métier.",
+    "Langage commun, bounded contexts, agrégats : des outils pour que le code parle le langage du métier.",
   date: "2024-08-20",
-  readingTime: 7,
+  readingTime: 6,
   tags: ["DDD", "Architecture", "Métier"],
   category: "Architecture",
   highlightKeyword: "métier",
@@ -398,164 +409,184 @@ const dddPost: BlogPost = {
     fr: [
       {
         type: "paragraph",
-        text: "Le DDD n'est pas une architecture. C'est une discipline : celle de modéliser le logiciel à partir du métier, pas à partir des tables de base de données. Trop souvent, on commence à coder en pensant schéma SQL. Le DDD propose l'inverse : comprendre les domaines, définir un langage partagé, puis dessiner des agrégats qui incarnent les règles invariantes du métier.",
+        text: "Quand on démarre un projet, le réflexe classique consiste à ouvrir le schéma SQL, créer cinq tables et brancher des contrôleurs dessus. On se retrouve très vite avec des règles dispersées entre le front, deux contrôleurs et un cron. L'intérêt principal du Domain-Driven Design est de retarder ce réflexe : nommer d'abord les concepts exacts du métier et regrouper les règles qui doivent toujours rester vraies ensemble.",
       },
       {
         type: "heading",
-        text: "Les briques fondamentales du DDD",
+        text: "Ce qu'on garde concrètement du DDD",
+      },
+      {
+        type: "paragraph",
+        text: "Le livre bleu de DDD couvre beaucoup de patterns lourds qui n'ont de sens qu'à grande échelle. Sur des projets de taille moyenne comme Parkour ou Editalis, trois idées font l'essentiel du travail :",
       },
       {
         type: "list",
         items: [
-          "Ubiquitous Language : les développeurs et les experts métier utilisent les mêmes mots. Une « facture » dans le code est une « facture » dans les réunions.",
-          "Bounded Context : découper un gros système en contextes autonomes (Facturation, Relances, Analytics) plutôt qu'en un seul modèle universel impossible à maintenir.",
-          "Agrégat : un cluster d'entités cohérentes, modifiées ensemble de façon transactionnelle, avec une racine qui contrôle tous les accès.",
-          "Domain Event : émettre ce qui s'est passé (« FacturePayée ») plutôt que d'appeler des méthodes — favorise le découplage et l'audit.",
-          "Repository : abstraire la persistance derrière une interface du domaine, l'implémentation technique devient un détail.",
+          "Un vocabulaire partagé : les mêmes noms dans les discussions, les tickets et les classes. Si l'équipe parle d'une session de suivi, d'un défi et d'un podium, le code utilise exactement ces termes.",
+          "Des frontières de modules nettes : dans Parkour, le module tracking valide les points GPS et calcule la distance, pendant que gamification attribue les badges et met à jour le classement. Chacun possède ses propres tables et ses propres invariants.",
+          "Des invariants gardés au même endroit : une transition d'état ne se fait jamais en modifiant un champ public au hasard depuis un service externe, mais via une méthode qui vérifie les préconditions.",
         ],
       },
       {
+        type: "heading",
+        text: "Exemple sur une session de suivi GPS",
+      },
+      {
         type: "paragraph",
-        text: "L'agrégat est la brique la plus puissante — et la plus mal comprise. Un agrégat n'est pas une table SQL, c'est une frontière de cohérence : tout ce qui doit rester cohérent ensemble vit dans le même agrégat, et on ne modifie un agrégat qu'en passant par sa racine.",
+        text: "Sur une course suivie par GPS, un point reçu hors ordre ou avec une vitesse physiquement impossible (un saut de 400 mètres en 2 secondes dû à une dérive capteur) ne doit jamais fausser la distance cumulée ni valider un défi. En concentrant cette garde dans l'agrégat de session, impossible d'oublier la vérification sur une route secondaire.",
       },
       {
         type: "code",
         language: "typescript",
-        code: `// domain/aggregate-trees/parkour-session.ts
-// Un agrégat "Session de course" : la racine contrôle les règles invariantes.
+        code: `// modules/tracking/domain/run-session.ts
+export interface GpsPoint {
+  lat: number;
+  lng: number;
+  timestampMs: number;
+}
 
-export class ParkourSession {
-  private readonly challenges: SessionChallenge[] = [];
+const MAX_HUMAN_SPEED_MPS = 12.5; // ~45 km/h max sur sprint court
+
+export class RunSession {
+  private lastPoint: GpsPoint | null = null;
+  private totalMeters = 0;
 
   constructor(
     public readonly id: string,
     public readonly runnerId: string,
-    public readonly startedAt: Date,
-    public status: "running" | "completed" | "aborted" = "running",
+    public status: "running" | "finished" = "running",
   ) {}
 
-  /** Règle : on ne peut pas compléter un défi sur une session déjà terminée. */
-  completeChallenge(challengeId: string, at: Date): void {
+  recordPoint(point: GpsPoint, distanceMeters: (a: GpsPoint, b: GpsPoint) => number): boolean {
     if (this.status !== "running") {
-      throw new Error("La session n'est plus en cours.");
+      throw new Error("Impossible d'enregistrer un point sur une session terminée.");
     }
-    const challenge = this.challenges.find((c) => c.id === challengeId);
-    if (!challenge) throw new Error("Défi introuvable dans cette session.");
-    if (challenge.completedAt) {
-      throw new Error("Ce défi a déjà été complété.");
+
+    if (!this.lastPoint) {
+      this.lastPoint = point;
+      return true;
     }
-    challenge.completedAt = at;
+
+    const dtSec = (point.timestampMs - this.lastPoint.timestampMs) / 1000;
+    if (dtSec <= 0) return false; // point dupliqué ou hors ordre
+
+    const delta = distanceMeters(this.lastPoint, point);
+    if (delta / dtSec > MAX_HUMAN_SPEED_MPS) {
+      return false; // rejet anti-dérive GPS
+    }
+
+    this.totalMeters += delta;
+    this.lastPoint = point;
+    return true;
   }
 
-  /** Règle : une session s'arrête dès qu'un défi critique échoue. */
-  failCriticalChallenge(challengeId: string, at: Date): void {
-    const challenge = this.challenges.find((c) => c.id === challengeId);
-    if (!challenge || !challenge.isCritical) return;
-    challenge.failedAt = at;
-    this.status = "aborted";
-  }
-
-  /** Factory : une session ne se crée jamais avec un état invalide. */
-  static start(runnerId: string, challenges: ChallengeSpec[]): ParkourSession {
-    if (challenges.length === 0) {
-      throw new Error("Une session doit contenir au moins un défi.");
+  finish(): { totalMeters: number } {
+    if (this.status === "finished") {
+      throw new Error("La session est déjà clôturée.");
     }
-    const session = new ParkourSession(uuid(), runnerId, new Date());
-    for (const spec of challenges) {
-      session.challenges.push(SessionChallenge.fromSpec(spec));
-    }
-    return session;
+    this.status = "finished";
+    return { totalMeters: Math.round(this.totalMeters) };
   }
 }`,
       },
       {
         type: "paragraph",
-        text: "Notez qu'aucune règle métier ne fuit hors de l'agrégat. La base de données, l'API, le framework — rien de tout ça n'apparaît ici. Ce fichier incarne ce que signifie « modéliser le métier avant le code » : on dessine d'abord les règles, on encode les invariants, puis seulement on branche la persistance et le transport. Le résultat ? Un code qui parle le langage des experts métier, qui se lit comme une spécification, et qui dure.",
+        text: "Ce bout de code ne parle ni de TypeORM ni de Socket.io. Si le seuil anti-dérive évolue ou si on ajoute un filtre d'altitude, il n'y a qu'un seul endroit à modifier et à tester. Le piège à éviter reste la sur-modélisation : créer des Value Objects pour chaque chaîne de caractères ou un bus d'événements distribué pour un monolithe modulaire ajoute de la friction sans résoudre de problème réel.",
       },
     ],
     en: [
       {
         type: "paragraph",
-        text: "DDD is not an architecture. It is a discipline: modelling software from the business domain rather than from database tables. Too often, we start coding by thinking in SQL schemas. DDD flips that order: understand the domains, establish a shared language, then design aggregates that enforce business invariants.",
+        text: "At the start of a project, the default habit is to open a SQL schema, create five tables, and wire controllers directly to them. Soon enough, business rules end up scattered across the frontend, two controllers, and a cron job. The most useful part of Domain-Driven Design is pausing that habit: name the real concepts first, and group the rules that must always hold true together.",
       },
       {
         type: "heading",
-        text: "The core building blocks of DDD",
+        text: "What actually pays off in practice",
+      },
+      {
+        type: "paragraph",
+        text: "Classic DDD literature introduces plenty of heavy machinery built for huge organisations. On medium-sized projects like Parkour or Editalis, three practices carry most of the value:",
       },
       {
         type: "list",
         items: [
-          "Ubiquitous Language: engineers and domain experts use the exact same vocabulary. An “Invoice” in code means the same thing as an “Invoice” in meetings.",
-          "Bounded Context: split a large system into autonomous contexts (Billing, Reminders, Analytics) instead of one giant universal model that becomes impossible to maintain.",
-          "Aggregate: a cluster of cohesive entities updated together transactionally, with an aggregate root guarding every state transition.",
-          "Domain Event: emit what happened (“InvoicePaid”) rather than imperatively calling downstream services—improving decoupling and auditability.",
-          "Repository: hide persistence behind a domain interface so storage becomes an implementation detail.",
+          "Shared vocabulary: the exact same terms in conversations, issue trackers, and code. When the team talks about a tracking session, a challenge, and a podium, the codebase uses those exact words.",
+          "Clear module boundaries: in Parkour, the tracking module validates GPS coordinates and computes distance, while gamification awards badges and updates leaderboards. Each owns its own tables and invariants.",
+          "Centralised invariants: state never changes by mutating a column from an unrelated service; it goes through a method that enforces the preconditions.",
         ],
       },
       {
+        type: "heading",
+        text: "Example on a GPS tracking session",
+      },
+      {
         type: "paragraph",
-        text: "The aggregate is the most powerful—and most misunderstood—building block. An aggregate is not a SQL table; it is a consistency boundary. Everything that must remain consistent together lives inside the same aggregate, and every mutation goes through its root.",
+        text: "During a GPS-tracked run, an out-of-order coordinate or a physically impossible jump (400 metres in 2 seconds from sensor drift) must never inflate total distance or unlock a challenge. Keeping that guard inside the session aggregate guarantees no endpoint or socket handler can bypass it.",
       },
       {
         type: "code",
         language: "typescript",
-        code: `// domain/aggregate-trees/parkour-session.ts
-// A "Running Session" aggregate: the root enforces every invariant.
+        code: `// modules/tracking/domain/run-session.ts
+export interface GpsPoint {
+  lat: number;
+  lng: number;
+  timestampMs: number;
+}
 
-export class ParkourSession {
-  private readonly challenges: SessionChallenge[] = [];
+const MAX_HUMAN_SPEED_MPS = 12.5; // ~45 km/h ceiling for short sprints
+
+export class RunSession {
+  private lastPoint: GpsPoint | null = null;
+  private totalMeters = 0;
 
   constructor(
     public readonly id: string,
     public readonly runnerId: string,
-    public readonly startedAt: Date,
-    public status: "running" | "completed" | "aborted" = "running",
+    public status: "running" | "finished" = "running",
   ) {}
 
-  /** Rule: a challenge cannot be completed on a finished session. */
-  completeChallenge(challengeId: string, at: Date): void {
+  recordPoint(point: GpsPoint, distanceMeters: (a: GpsPoint, b: GpsPoint) => number): boolean {
     if (this.status !== "running") {
-      throw new Error("Session is no longer active.");
+      throw new Error("Cannot record points on a finished session.");
     }
-    const challenge = this.challenges.find((c) => c.id === challengeId);
-    if (!challenge) throw new Error("Challenge not found in this session.");
-    if (challenge.completedAt) {
-      throw new Error("This challenge has already been completed.");
+
+    if (!this.lastPoint) {
+      this.lastPoint = point;
+      return true;
     }
-    challenge.completedAt = at;
+
+    const dtSec = (point.timestampMs - this.lastPoint.timestampMs) / 1000;
+    if (dtSec <= 0) return false; // duplicate or out-of-order sample
+
+    const delta = distanceMeters(this.lastPoint, point);
+    if (delta / dtSec > MAX_HUMAN_SPEED_MPS) {
+      return false; // reject GPS drift spike
+    }
+
+    this.totalMeters += delta;
+    this.lastPoint = point;
+    return true;
   }
 
-  /** Rule: the session aborts immediately when a critical challenge fails. */
-  failCriticalChallenge(challengeId: string, at: Date): void {
-    const challenge = this.challenges.find((c) => c.id === challengeId);
-    if (!challenge || !challenge.isCritical) return;
-    challenge.failedAt = at;
-    this.status = "aborted";
-  }
-
-  /** Factory: a session can never be created in an invalid state. */
-  static start(runnerId: string, challenges: ChallengeSpec[]): ParkourSession {
-    if (challenges.length === 0) {
-      throw new Error("A session must include at least one challenge.");
+  finish(): { totalMeters: number } {
+    if (this.status === "finished") {
+      throw new Error("Session is already finished.");
     }
-    const session = new ParkourSession(uuid(), runnerId, new Date());
-    for (const spec of challenges) {
-      session.challenges.push(SessionChallenge.fromSpec(spec));
-    }
-    return session;
+    this.status = "finished";
+    return { totalMeters: Math.round(this.totalMeters) };
   }
 }`,
       },
       {
         type: "paragraph",
-        text: "Notice that no business rule leaks outside the aggregate. The database, the HTTP API, the framework—none of them appear here. That is what “modelling the business before the code” means in practice: write down the rules, encode the invariants, and only then wire up persistence and transport. The result is code that speaks the domain's language, reads like a specification, and lasts.",
+        text: "Nothing in this file knows about TypeORM or Socket.io. If the anti-drift threshold changes or we add an elevation filter, there is one place to update and test. The main trap to avoid is over-modelling: wrapping every string in a Value Object or introducing a distributed event bus inside a modular monolith adds ceremony without solving an actual problem.",
       },
     ],
   },
 };
 
 /* ----------------------------------------------------------
- * Export — tri par date décroissante
+ * Export (tri par date décroissante)
  * ---------------------------------------------------------- */
 export const posts: BlogPost[] = [
   cleanArchitecturePost,
@@ -580,11 +611,6 @@ export function isPostSlug(slug: string): boolean {
   return posts.some((p) => p.slug === slug);
 }
 
-/**
- * Formatte une date ISO en chaîne lisible.
- * Accepte une locale optionnelle ("fr" | "en") pour respecter la langue active.
- * Par défaut "fr" pour préserver le comportement SSR historique.
- */
 export function formatPostDate(iso: string, locale: Locale = "fr"): string {
   const d = new Date(iso);
   return d.toLocaleDateString(locale === "en" ? "en-US" : "fr-FR", {
