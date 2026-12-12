@@ -8,7 +8,7 @@ import type { ContentBlock } from "../data/posts";
 /** Rend les blocs structurés d'un article. */
 export function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-5">
       {blocks.map((block, i) => {
         switch (block.type) {
           case "heading":

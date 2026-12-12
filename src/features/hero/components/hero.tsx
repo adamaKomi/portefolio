@@ -19,7 +19,7 @@ export function Hero() {
   const { t, locale } = useLanguage();
 
   return (
-    <section id="hero" data-section-id="hero" className="pt-14">
+    <section id="hero" data-section-id="hero" className="overflow-x-clip pt-14">
       <Container>
         <div className="lg:border-b-2 lg:border-foreground">
           <h1 className="relative mt-4 flex flex-col font-display text-[18vw] leading-[0.88] font-normal tracking-[-0.045em] sm:text-[16vw] lg:mt-8 lg:flex-row lg:justify-between lg:text-[length:min(14vw,11.5rem)] lg:leading-[0.82]">
@@ -31,7 +31,7 @@ export function Hero() {
             <div className="relative z-10 border-b-2 border-foreground md:col-span-2 lg:order-2 lg:col-span-1 lg:-mt-[calc(min(14vw,11.5rem)*0.6)] lg:border-b-0">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[-25%] top-[8%] bottom-0 -z-10 hidden bg-[radial-gradient(ellipse_55%_58%_at_50%_58%,oklch(0.94_0.016_85_/_0.09),transparent_72%)] dark:block"
+                className="pointer-events-none absolute inset-x-0 top-[8%] bottom-0 -z-10 hidden bg-[radial-gradient(ellipse_55%_58%_at_50%_58%,oklch(0.94_0.016_85_/_0.09),transparent_72%)] dark:block lg:inset-x-[-25%]"
               />
               <Image
                 src={portraitCutout}

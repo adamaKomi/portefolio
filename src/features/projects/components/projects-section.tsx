@@ -120,7 +120,7 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
       >
         <div className="overflow-hidden">
           <div className="grid gap-x-3 pb-14 md:grid-cols-[4rem_1fr] md:pb-16">
-            <div className="md:col-start-2">
+            <div className="min-w-0 md:col-start-2">
               <p className="label-caps text-primary">{t("projects.work")}</p>
               <dl className="mt-6 grid gap-x-16 gap-y-10 md:grid-cols-2">
                 {project.work.map((item) => (
@@ -133,25 +133,21 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
               <p className="mt-12 label-caps text-primary">{t("projects.architecture")}</p>
               <ProjectArchitecture slug={project.slug} locale={locale} />
 
-              <div className="mt-12 grid gap-10 border-t border-background/20 pt-8 md:grid-cols-2 md:gap-16">
-                <div>
-                  <p className="label-caps text-primary">{t("projects.stack")}</p>
-                  <p className="mt-3 font-mono text-sm leading-relaxed">{project.tech.join("  ·  ")}</p>
-                </div>
+              <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-background/20 pt-6">
                 <div>
                   <p className="label-caps text-primary">{t("projects.access")}</p>
-                  <p className="mt-3 flex items-center gap-2 text-sm opacity-80">
+                  <p className="mt-2 flex items-center gap-2 text-sm opacity-80">
                     <Lock className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
                     <span>{t(project.accessKey)}</span>
                   </p>
-                  <a
-                    href="#contact"
-                    className="link-spot mt-3 inline-flex items-center gap-1 text-sm font-medium"
-                  >
-                    {t(project.accessCtaKey)}
-                    <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-                  </a>
                 </div>
+                <a
+                  href="#contact"
+                  className="link-spot inline-flex items-center gap-1 text-sm font-medium"
+                >
+                  {t(project.accessCtaKey)}
+                  <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
