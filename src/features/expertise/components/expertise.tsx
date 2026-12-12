@@ -6,11 +6,11 @@ import { useT, type TranslationKey } from "@/shared/i18n";
 /** Sélection resserrée des compétences du CV, composée comme du texte. */
 const skills: { labelKey: TranslationKey; items: string }[] = [
   { labelKey: "skills.backend", items: "Node.js (NestJS, Express), Python (FastAPI), Java (Spring Boot)" },
-  { labelKey: "skills.frontend", items: "React, TypeScript, Tailwind CSS" },
+  { labelKey: "skills.frontend", items: "React, Next.js, TypeScript, Tailwind CSS" },
   { labelKey: "skills.mobile", items: "React Native, Expo" },
-  { labelKey: "skills.data", items: "PostgreSQL, MongoDB, Redis, Qdrant" },
+  { labelKey: "skills.data", items: "PostgreSQL (Prisma, TypeORM), Redis, Qdrant" },
   { labelKey: "skills.async", items: "Socket.io, BullMQ, Celery" },
-  { labelKey: "skills.architecture", items: "Clean Architecture, Hexagonal Architecture, DDD" },
+  { labelKey: "skills.architecture", items: "Clean Architecture, DDD, Monorepo (Turborepo)" },
   { labelKey: "skills.devops", items: "Docker, GitHub Actions, Jest, Pytest" },
 ];
 

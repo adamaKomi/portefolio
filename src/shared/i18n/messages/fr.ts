@@ -6,6 +6,7 @@ export const fr = {
   // Common
   "common.close": "Fermer",
   "common.openMenu": "Ouvrir le menu",
+  "common.skipToContent": "Aller au contenu",
   "common.location": "Mohammedia, Maroc",
 
   // Navbar

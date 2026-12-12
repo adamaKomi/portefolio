@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Container } from "@/shared/ui";
+import { Container, SkipLink } from "@/shared/ui";
 import { useLanguage } from "@/shared/i18n";
 import { profile } from "@/shared/constants/profile";
 import { LanguageToggle } from "@/features/navbar/components/language-toggle";
@@ -31,6 +31,7 @@ export function BlogPostView({ post, email }: BlogPostViewProps) {
 
   return (
     <div id="hero" className="min-h-screen">
+      <SkipLink />
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
         <Container className="flex h-14 items-center justify-between gap-4">
           <Link
@@ -51,7 +52,7 @@ export function BlogPostView({ post, email }: BlogPostViewProps) {
         </Container>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Container className="py-14 sm:py-20">
           <article className="mx-auto max-w-3xl min-w-0">
             <p className="font-mono text-xs text-primary">

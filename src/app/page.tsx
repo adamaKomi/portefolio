@@ -8,6 +8,7 @@ import { Blog } from "@/features/blog";
 import { Contact } from "@/features/contact";
 import { Footer } from "@/features/footer";
 import { env } from "@/config/env";
+import { SkipLink } from "@/shared/ui";
 import { Providers } from "./providers";
 
 export default function Home() {
@@ -16,8 +17,9 @@ export default function Home() {
 
   return (
     <Providers>
+      <SkipLink />
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <About />
         <Projects />
