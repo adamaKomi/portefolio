@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/shared/lib/theme-provider";
 import { LanguageProvider, messages } from "@/shared/i18n";
@@ -151,7 +150,6 @@ export default function RootLayout({
         >
           <LanguageProvider messages={messages}>
             {children}
-            <Toaster />
             <SonnerToaster position="bottom-right" />
           </LanguageProvider>
         </ThemeProvider>
