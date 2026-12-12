@@ -1,16 +1,25 @@
 "use client";
 
+import * as React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Container, SectionHead } from "@/shared/ui";
 import { useLanguage } from "@/shared/i18n";
-import { useHashRoute } from "@/shared/hooks/use-hash-route";
 import { formatPostDate, isPostSlug, posts } from "../data/posts";
-import { BlogReader } from "./blog-reader";
 
 /** Les articles présentés comme une table des matières, avec points de conduite. */
 export function Blog() {
   const { t, locale } = useLanguage();
-  const { slug, open, navigate, close } = useHashRoute("blog", isPostSlug);
+  const router = useRouter();
+
+  // Rétrocompatibilité : redirige les anciens liens `#/blog/<slug>` vers `/blog/<slug>`.
+  React.useEffect(() => {
+    const match = window.location.hash.match(/^#\/blog\/([\w-]+)$/);
+    if (match && isPostSlug(match[1])) {
+      router.replace(`/blog/${match[1]}`);
+    }
+  }, [router]);
 
   return (
     <section id="blog" data-section-id="blog">
@@ -19,10 +28,9 @@ export function Blog() {
         <ol className="mt-10 md:mt-12">
           {posts.map((post) => (
             <li key={post.slug} className="border-b border-border">
-              <button
-                type="button"
-                onClick={() => open(post.slug)}
-                className="group -mx-4 block w-[calc(100%+2rem)] cursor-pointer px-4 py-8 text-left transition-colors hover:bg-foreground/[0.03] sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 md:py-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group -mx-4 block w-[calc(100%+2rem)] px-4 py-8 text-left transition-colors hover:bg-foreground/[0.03] sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 md:py-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
               >
                 <span className="flex items-baseline gap-4">
                   <span className="min-w-0 font-display text-statement group-hover:italic">
@@ -55,13 +63,11 @@ export function Blog() {
                     aria-hidden="true"
                   />
                 </span>
-              </button>
+              </Link>
             </li>
           ))}
         </ol>
       </Container>
-
-      <BlogReader slug={slug} onClose={close} onNavigate={navigate} />
     </section>
   );
 }

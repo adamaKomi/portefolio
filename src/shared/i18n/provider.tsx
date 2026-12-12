@@ -60,6 +60,7 @@ export function LanguageProvider({ children, messages }: LanguageProviderProps) 
 
   React.useEffect(() => {
     document.documentElement.lang = locale;
+    if (window.location.pathname !== "/") return;
     const dict = messages[locale] as Record<string, unknown>;
     if (typeof dict["meta.title"] === "string") {
       document.title = dict["meta.title"];

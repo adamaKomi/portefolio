@@ -115,6 +115,7 @@ export const fr = {
   // Blog
   "blog.title": "Articles",
   "blog.read": "Lire l'article",
+  "blog.backToArticles": "Retour aux articles",
   "blog.readingTime": "{n} min de lecture",
   "blog.next": "Article suivant : {title}",
   "blog.a1.title": "Clean Architecture en Node.js : séparer le métier du framework",

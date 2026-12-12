@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/shared/lib/theme-provider";
+import { LanguageProvider, messages } from "@/shared/i18n";
 import { env } from "@/config/env";
 
 const fraunces = Fraunces({
@@ -144,9 +145,11 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          {children}
-          <Toaster />
-          <SonnerToaster position="bottom-right" />
+          <LanguageProvider messages={messages}>
+            {children}
+            <Toaster />
+            <SonnerToaster position="bottom-right" />
+          </LanguageProvider>
         </ThemeProvider>
         <script
           type="application/ld+json"
