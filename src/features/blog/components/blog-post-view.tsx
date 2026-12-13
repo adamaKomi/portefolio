@@ -63,7 +63,7 @@ export function BlogPostView({ post, email }: BlogPostViewProps) {
               </span>
             </p>
 
-            <h1 className="mt-4 font-display text-[clamp(2rem,1.4rem+2.5vw,3.25rem)] leading-[1.08] font-normal tracking-[-0.025em] text-balance">
+            <h1 className="mt-4 font-display text-[clamp(2rem,1.4rem+2.5vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">
               {title}
             </h1>
 

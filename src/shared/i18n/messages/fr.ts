@@ -7,7 +7,6 @@ export const fr = {
   "common.close": "Fermer",
   "common.openMenu": "Ouvrir le menu",
   "common.skipToContent": "Aller au contenu",
-  "common.location": "Mohammedia, Maroc",
 
   // Navbar
   "nav.about": "À propos",
@@ -20,8 +19,7 @@ export const fr = {
   "nav.themeLight": "Activer le thème clair",
 
   // Hero
-  "hero.role": "Ingénieur logiciel · Full-stack & mobile",
-  "hero.lead": "Je conçois et développe des applications web et mobiles, de l'API jusqu'à l'interface.",
+  "hero.lead": "Ingénieur logiciel. Je conçois et développe des applications web et mobiles, de l'API jusqu'à l'interface.",
   "hero.availability": "Diplômé de la FST Mohammedia, disponible immédiatement pour un CDI.",
   "hero.ctaProjects": "Voir les projets",
   "hero.ctaCv": "Télécharger le CV",
@@ -132,10 +130,8 @@ export const fr = {
   "contact.title": "Contact",
   "contact.headline": "Écrivez-moi.",
   "contact.lead": "Pour un poste, un projet ou une simple question.",
-  "contact.response": "Je réponds en général sous 24 heures.",
-  "contact.copyEmail": "Copier",
-  "contact.copiedEmail": "Copié",
-  "contact.cv": "CV (PDF)",
+  "contact.copyEmail": "Copier l'adresse email",
+  "contact.copiedEmail": "Adresse copiée",
   "contact.formTitle": "Ou laissez un message",
   "contact.field.name": "Nom",
   "contact.field.email": "Email",
@@ -154,7 +150,6 @@ export const fr = {
 
   // Footer
   "footer.backToTop": "Haut de page",
-  "footer.colophon": "Composé en Fraunces et IBM Plex. Conçu et développé par Adama Komi.",
 
   // Not found
   "notFound.title": "Page introuvable",

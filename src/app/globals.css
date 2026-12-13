@@ -6,17 +6,17 @@
 /* Échelle fluide : chaque taille varie en continu entre un minimum
    (mobile) et un maximum (grand écran), sans paliers. */
 @theme {
-  --text-deck: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
-  --text-deck--line-height: 1.15;
-  --text-statement: clamp(1.375rem, 1.15rem + 0.85vw, 1.9rem);
+  --text-deck: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
+  --text-deck--line-height: 1.28;
+  --text-statement: clamp(1.25rem, 1.05rem + 0.65vw, 1.65rem);
   --text-statement--line-height: 1.3;
-  --text-lead: clamp(1.625rem, 1.1rem + 2.1vw, 2.75rem);
-  --text-lead--line-height: 1.18;
-  --text-title: clamp(2.125rem, 1.25rem + 5.5vw, 6rem);
-  --text-title--line-height: 0.95;
-  --text-shout: clamp(2.5rem, 11.5vw, 9.5rem);
-  --text-shout--line-height: 0.85;
-  --spacing-section: clamp(5rem, 3rem + 6vw, 8.5rem);
+  --text-lead: clamp(1.5rem, 1.05rem + 1.8vw, 2.5rem);
+  --text-lead--line-height: 1.2;
+  --text-title: clamp(2rem, 1.25rem + 4.5vw, 4.75rem);
+  --text-title--line-height: 0.98;
+  --text-shout: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  --text-shout--line-height: 1.05;
+  --spacing-section: clamp(4.5rem, 3rem + 5vw, 7.5rem);
 }
 
 @theme inline {
@@ -24,7 +24,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-plex-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -154,12 +154,12 @@
   }
 }
 
-/* Petites capitales espacées : rubriques, légendes, folios. */
+/* Étiquettes techniques sobres : rubriques, légendes. */
 @utility label-caps {
-  font-family: var(--font-plex-sans);
-  font-size: 0.6875rem;
+  font-family: var(--font-plex-mono);
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -173,19 +173,6 @@
   transition: text-decoration-thickness 150ms ease;
   &:hover {
     text-decoration-thickness: 2px;
-  }
-}
-
-/* Lettrine de magazine. */
-@utility dropcap {
-  &::first-letter {
-    float: left;
-    margin: 0.06em 0.1em 0 0;
-    font-family: var(--font-fraunces);
-    font-size: 3.4em;
-    font-style: normal;
-    line-height: 0.82;
-    color: var(--spot);
   }
 }
 

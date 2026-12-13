@@ -49,7 +49,7 @@ export function Blog() {
 
                 <span className="min-w-0">
                   <span className="flex items-start justify-between gap-4">
-                    <span className="font-display text-statement group-hover:italic">
+                    <span className="font-display text-statement font-medium tracking-[-0.02em] transition-colors group-hover:text-primary">
                       {t(`blog.${post.i18nKey}.title`)}
                     </span>
                     <ArrowUpRight

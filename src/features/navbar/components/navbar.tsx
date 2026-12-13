@@ -41,7 +41,7 @@ export function Navbar() {
         <a
           href="#hero"
           onClick={(e) => scrollToSection(e, "hero")}
-          className="justify-self-start font-display text-lg tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          className="justify-self-start font-display text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           {profile.name}
         </a>
@@ -112,8 +112,8 @@ export function Navbar() {
                       }}
                       aria-current={isActive ? "true" : undefined}
                       className={cn(
-                        "border-b border-border py-4 font-display text-3xl tracking-tight transition-colors last:border-b-0",
-                        isActive ? "text-primary italic" : "hover:text-primary"
+                        "border-b border-border py-4 font-display text-3xl font-medium tracking-tight transition-colors last:border-b-0",
+                        isActive ? "font-semibold text-primary" : "hover:text-primary"
                       )}
                     >
                       {t(item.labelKey)}

@@ -22,13 +22,13 @@ export function Hero() {
     <section id="hero" data-section-id="hero" className="overflow-x-clip pt-14">
       <Container>
         <div className="lg:border-b-2 lg:border-foreground">
-          <h1 className="relative mt-4 flex flex-col font-display text-[18vw] leading-[0.88] font-normal tracking-[-0.045em] sm:text-[16vw] lg:mt-8 lg:flex-row lg:justify-between lg:text-[length:min(14vw,11.5rem)] lg:leading-[0.82]">
+          <h1 className="relative mt-4 flex flex-col font-display text-[17vw] leading-[0.88] font-semibold tracking-[-0.04em] sm:text-[15vw] lg:mt-8 lg:flex-row lg:justify-between lg:text-[length:min(11.5vw,9.75rem)] lg:leading-[0.84]">
             <span>Adama</span>
             <span className="lg:pr-[0.045em]">Komi</span>
           </h1>
 
           <div className="grid md:grid-cols-2 md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-end">
-            <div className="relative z-10 border-b-2 border-foreground md:col-span-2 lg:order-2 lg:col-span-1 lg:-mt-[calc(min(14vw,11.5rem)*0.6)] lg:border-b-0">
+            <div className="relative z-10 border-b-2 border-foreground md:col-span-2 lg:order-2 lg:col-span-1 lg:-mt-[calc(min(11.5vw,9.75rem)*0.62)] lg:border-b-0">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-[8%] bottom-0 -z-10 hidden bg-[radial-gradient(ellipse_55%_58%_at_50%_58%,oklch(0.94_0.016_85_/_0.09),transparent_72%)] dark:block lg:inset-x-[-25%]"
@@ -43,13 +43,11 @@ export function Hero() {
             </div>
 
             <div className="max-w-[22rem] pt-5 md:pt-8 lg:order-1 lg:pt-0 lg:pb-14">
-              <p className="label-caps text-primary">{t("hero.role")}</p>
-              <p className="mt-2.5 font-display text-deck italic md:mt-4">{t("hero.lead")}</p>
+              <p className="font-display text-deck font-medium tracking-[-0.02em]">{t("hero.lead")}</p>
             </div>
 
             <div className="max-w-[22rem] pt-5 pb-12 md:justify-self-end md:pt-8 md:pb-14 md:text-right lg:order-3 lg:pt-0 lg:pb-14">
-              <p className="label-caps">{t("common.location")}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:mt-4">{t("hero.availability")}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{t("hero.availability")}</p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium md:mt-7 md:justify-end">
                 <a
                   href="#projects"

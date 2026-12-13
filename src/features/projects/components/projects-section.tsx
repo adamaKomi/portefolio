@@ -31,7 +31,7 @@ export function Projects() {
     <section id="projects" data-section-id="projects" className="bg-foreground text-background">
       <Container className="py-section">
         <SectionHead label={t("projects.title")} aside="2024 — 2026" />
-        <p className="mt-12 max-w-3xl font-display text-lead italic">
+        <p className="mt-12 max-w-3xl font-display text-lead font-medium tracking-[-0.02em]">
           {t("projects.intro")}
         </p>
 
@@ -74,7 +74,7 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
             className="grid w-full cursor-pointer grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 pt-10 pb-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:grid-cols-[4rem_1fr_auto] md:pt-14 md:pb-8"
           >
             <span className="font-mono text-sm text-primary">{String(index + 1).padStart(2, "0")}</span>
-            <span className="font-display text-title tracking-[-0.03em] group-hover/row:italic">
+            <span className="font-display text-title font-semibold tracking-[-0.035em] transition-colors group-hover/row:text-primary">
               {project.name}
             </span>
             <span className="inline-flex items-center gap-3 self-center">
@@ -125,7 +125,7 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
               <dl className="mt-6 grid gap-x-16 gap-y-10 md:grid-cols-2">
                 {project.work.map((item) => (
                   <div key={item.titleKey} className="border-t border-background/25 pt-5">
-                    <dt className="font-display text-xl">{t(item.titleKey)}</dt>
+                    <dt className="font-display text-xl font-medium tracking-[-0.015em]">{t(item.titleKey)}</dt>
                     <dd className="mt-3 leading-relaxed text-pretty opacity-75">{t(item.textKey)}</dd>
                   </div>
                 ))}

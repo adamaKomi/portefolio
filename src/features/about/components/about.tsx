@@ -3,7 +3,7 @@
 import { Container, SectionHead } from "@/shared/ui";
 import { useT } from "@/shared/i18n";
 
-/** Bio en grand corps, ouverte par une lettrine. */
+/** Présentation courte en deux temps : positionnement puis méthode. */
 export function About() {
   const t = useT();
 
@@ -12,7 +12,7 @@ export function About() {
       <Container className="py-section">
         <SectionHead label={t("about.title")} />
         <div className="mt-12 grid gap-y-12 md:mt-16 md:gap-y-16 lg:grid-cols-12">
-          <p className="dropcap font-display text-lead tracking-[-0.01em] text-pretty lg:col-span-11">
+          <p className="font-display text-lead font-medium tracking-[-0.025em] text-pretty lg:col-span-11">
             {t("about.p1")}
           </p>
           <p className="max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty lg:col-span-5 lg:col-start-7">

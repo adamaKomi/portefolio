@@ -17,14 +17,11 @@ export default async function OGImage() {
           height: "100%",
           backgroundColor: "#f4efe5",
           padding: 96,
-          fontFamily: "serif",
+          fontFamily: "sans-serif",
           color: "#1b2540",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#d9502e", fontFamily: "sans-serif" }}>
-          {fr["hero.role"]}
-        </div>
-        <div style={{ display: "flex", marginTop: 24, fontSize: 112, letterSpacing: -3, lineHeight: 1 }}>
+        <div style={{ display: "flex", fontSize: 104, fontWeight: 600, letterSpacing: -3, lineHeight: 1 }}>
           Adama Komi
         </div>
         <div

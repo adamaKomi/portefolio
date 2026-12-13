@@ -11,8 +11,8 @@ export const profile = {
 } as const;
 
 export const socials = [
-  { name: "GitHub", href: "https://github.com/adamaKomi" },
-  { name: "LinkedIn", href: "https://linkedin.com/in/adama-komi" },
+  { name: "GitHub", handle: "github.com/adamaKomi", href: "https://github.com/adamaKomi" },
+  { name: "LinkedIn", handle: "in/adama-komi", href: "https://linkedin.com/in/adama-komi" },
 ] as const;
 
 export const resumeUrls = {

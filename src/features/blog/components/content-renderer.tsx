@@ -13,7 +13,7 @@ export function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) {
         switch (block.type) {
           case "heading":
             return (
-              <h3 key={i} className="mt-6 font-display text-2xl tracking-tight">
+              <h3 key={i} className="mt-6 font-display text-2xl font-semibold tracking-tight">
                 {block.text}
               </h3>
             );
@@ -155,7 +155,7 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
   return (
     <div className="my-2 overflow-hidden rounded-none border border-border bg-card">
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-        <span className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+        <span className="font-mono text-[11px] tracking-[0.06em] text-muted-foreground uppercase">
           {language}
         </span>
         <button

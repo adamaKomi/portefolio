@@ -9,8 +9,8 @@ export default function NotFound() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-5 px-5 text-center">
-      <p className="font-mono text-xs tracking-[0.16em] text-primary">404</p>
-      <h1 className="font-display text-4xl font-normal tracking-tight md:text-5xl">
+      <p className="font-mono text-xs tracking-[0.08em] text-primary">404</p>
+      <h1 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
         {t("notFound.title")}
       </h1>
       <p className="max-w-sm text-muted-foreground text-pretty">{t("notFound.message")}</p>

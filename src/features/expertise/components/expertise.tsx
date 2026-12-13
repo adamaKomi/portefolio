@@ -87,15 +87,14 @@ export function Expertise() {
     <section id="skills" data-section-id="skills">
       <Container className="py-section">
         <SectionHead label={t("skills.title")} />
-        <dl className="group/list mt-10 md:mt-14">
+        <dl className="mt-12 grid gap-x-16 gap-y-10 md:mt-16 md:grid-cols-2 lg:gap-x-24">
           {skills.map((row) => (
-            <div
-              key={row.labelKey}
-              className="grid gap-x-8 gap-y-2 border-t border-border py-6 transition-opacity duration-200 last:border-b md:grid-cols-[13rem_minmax(0,1fr)_minmax(0,17rem)] md:items-baseline md:py-7 md:group-hover/list:opacity-50 md:hover:!opacity-100"
-            >
+            <div key={row.labelKey} className="min-w-0">
               <dt className="label-caps text-primary">{t(row.labelKey)}</dt>
-              <dd className="font-display text-xl leading-snug sm:text-2xl">{row.items}</dd>
-              <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground md:mt-0 md:justify-end md:text-right">
+              <dd className="mt-2 font-display text-lg font-medium leading-snug tracking-[-0.015em] sm:text-xl">
+                {row.items}
+              </dd>
+              <dd className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
                 {row.proofs.map((proof) =>
                   proof.internalRoute ? (
                     <Link

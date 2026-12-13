@@ -7,7 +7,6 @@ export const en = {
   "common.close": "Close",
   "common.openMenu": "Open menu",
   "common.skipToContent": "Skip to content",
-  "common.location": "Mohammedia, Morocco",
 
   // Navbar
   "nav.about": "About",
@@ -20,8 +19,7 @@ export const en = {
   "nav.themeLight": "Switch to light theme",
 
   // Hero
-  "hero.role": "Software engineer · Full-stack & mobile",
-  "hero.lead": "I design and build web and mobile applications, from the API to the interface.",
+  "hero.lead": "Software engineer. I design and build web and mobile applications, from the API to the interface.",
   "hero.availability": "Graduate of FST Mohammedia, available now for a full-time role.",
   "hero.ctaProjects": "See projects",
   "hero.ctaCv": "Download CV",
@@ -132,10 +130,8 @@ export const en = {
   "contact.title": "Contact",
   "contact.headline": "Write to me.",
   "contact.lead": "About a role, a project or just a question.",
-  "contact.response": "I usually reply within 24 hours.",
-  "contact.copyEmail": "Copy",
-  "contact.copiedEmail": "Copied",
-  "contact.cv": "CV (PDF)",
+  "contact.copyEmail": "Copy email address",
+  "contact.copiedEmail": "Email copied",
   "contact.formTitle": "Or leave a message",
   "contact.field.name": "Name",
   "contact.field.email": "Email",
@@ -154,7 +150,6 @@ export const en = {
 
   // Footer
   "footer.backToTop": "Back to top",
-  "footer.colophon": "Set in Fraunces and IBM Plex. Designed and built by Adama Komi.",
 
   // Not found
   "notFound.title": "Page not found",
