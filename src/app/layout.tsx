@@ -89,7 +89,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#141d31" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c111d" },
     { media: "(prefers-color-scheme: light)", color: "#f4efe5" },
   ],
   width: "device-width",
@@ -135,8 +135,8 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <LanguageProvider messages={messages}>

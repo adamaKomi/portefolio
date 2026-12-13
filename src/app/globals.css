@@ -25,19 +25,6 @@
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
   --font-display: var(--font-plex-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -62,69 +49,66 @@
 }
 
 /* ============================================================
-   Design system — « l'édition imprimée »
-   Papier, encre marine (le costume du portrait) et une seule
-   couleur d'accompagnement : un vermillon, comme une couleur
-   d'impression en ton direct. En sombre, l'édition s'inverse :
-   papier marine, encre crème.
+   Système de couleurs — Clair (papier chaud + encre marine)
+   & Sombre (ardoise nuit profonde + encre crème).
+   Un seul accent vermillon calibré WCAG AA sur chaque surface.
    ============================================================ */
 
 :root {
+  color-scheme: light;
   --radius: 0.25rem;
 
   --paper: oklch(0.955 0.014 85);
-  --ink: oklch(0.25 0.055 262);
-  --spot: oklch(0.6 0.19 35);
+  --ink: oklch(0.24 0.055 262);
+  --spot: oklch(0.53 0.19 34);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.975 0.01 85);
+  --card: oklch(0.978 0.01 85);
   --card-foreground: var(--ink);
-  --popover: oklch(0.975 0.01 85);
+  --popover: oklch(0.978 0.01 85);
   --popover-foreground: var(--ink);
   --primary: var(--spot);
   --primary-foreground: oklch(0.985 0.005 85);
   --secondary: oklch(0.92 0.016 85);
   --secondary-foreground: var(--ink);
   --muted: oklch(0.92 0.016 85);
-  --muted-foreground: oklch(0.46 0.035 262);
+  --muted-foreground: oklch(0.44 0.038 262);
   --accent: oklch(0.92 0.016 85);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.5 0.2 27);
-  --border: oklch(0.25 0.055 262 / 0.16);
-  --input: oklch(0.25 0.055 262 / 0.35);
+  --border: oklch(0.24 0.055 262 / 0.16);
+  --input: oklch(0.24 0.055 262 / 0.35);
   --ring: var(--ink);
-  --chart-1: var(--spot);
-  --chart-2: var(--ink);
-  --chart-3: oklch(0.46 0.035 262);
-  --chart-4: oklch(0.7 0.03 262);
-  --chart-5: oklch(0.85 0.02 85);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--spot);
-  --sidebar-primary-foreground: oklch(0.985 0.005 85);
-  --sidebar-accent: var(--muted);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ink);
+
+  --projects-bg: var(--ink);
+  --projects-fg: var(--paper);
+  --projects-border: oklch(0.955 0.014 85 / 0.22);
+  --projects-accent: oklch(0.71 0.16 38);
 }
 
 .dark {
-  --paper: oklch(0.2 0.035 262);
-  --ink: oklch(0.94 0.016 85);
-  --spot: oklch(0.7 0.16 38);
+  color-scheme: dark;
 
-  --card: oklch(0.23 0.035 262);
-  --popover: oklch(0.23 0.035 262);
-  --primary-foreground: oklch(0.2 0.035 262);
-  --secondary: oklch(0.26 0.035 262);
-  --muted: oklch(0.26 0.035 262);
-  --muted-foreground: oklch(0.76 0.02 85);
-  --accent: oklch(0.26 0.035 262);
+  --paper: oklch(0.155 0.025 260);
+  --ink: oklch(0.95 0.012 85);
+  --spot: oklch(0.71 0.16 38);
+
+  --card: oklch(0.205 0.028 260);
+  --popover: oklch(0.205 0.028 260);
+  --primary-foreground: oklch(0.155 0.025 260);
+  --secondary: oklch(0.24 0.028 260);
+  --muted: oklch(0.24 0.028 260);
+  --muted-foreground: oklch(0.74 0.018 85);
+  --accent: oklch(0.24 0.028 260);
   --destructive: oklch(0.68 0.18 25);
-  --border: oklch(0.94 0.016 85 / 0.16);
-  --input: oklch(0.94 0.016 85 / 0.35);
-  --sidebar-primary-foreground: oklch(0.2 0.035 262);
+  --border: oklch(0.95 0.012 85 / 0.16);
+  --input: oklch(0.95 0.012 85 / 0.34);
+
+  --projects-bg: oklch(0.205 0.028 260);
+  --projects-fg: var(--ink);
+  --projects-border: oklch(0.95 0.012 85 / 0.18);
+  --projects-accent: var(--spot);
 }
 
 @layer base {

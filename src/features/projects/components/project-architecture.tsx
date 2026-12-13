@@ -50,7 +50,7 @@ const META: Record<
  * Diagrammes d'architecture compilés avec D2 (moteur ELK, style fait main).
  * - Variantes horizontales pour tablette/desktop (md:)
  * - Variantes verticales (direction: down) dédiées aux petits écrans (< md)
- * - Variantes on-dark / on-light pour épouser le bloc inversé en clair comme en sombre.
+ * - Fond transparent on-dark adapté à la surface sombre Projets en clair comme en sombre.
  */
 export function ProjectArchitecture({ slug, locale }: ProjectArchitectureProps) {
   const meta = META[slug];
@@ -58,31 +58,23 @@ export function ProjectArchitecture({ slug, locale }: ProjectArchitectureProps) 
 
   const alt = meta.alt[locale];
   const caption = meta.caption[locale];
-  const desktopDarkSrc = `/diagrams/${slug}-${locale}-on-dark.svg?v=sketch`;
-  const desktopLightSrc = `/diagrams/${slug}-${locale}-on-light.svg?v=sketch`;
-  const mobileDarkSrc = `/diagrams/${slug}-${locale}-on-dark-mobile.svg?v=sketch2`;
-  const mobileLightSrc = `/diagrams/${slug}-${locale}-on-light-mobile.svg?v=sketch2`;
+  const desktopSrc = `/diagrams/${slug}-${locale}-on-dark.svg?v=sketch`;
+  const mobileSrc = `/diagrams/${slug}-${locale}-on-dark-mobile.svg?v=sketch2`;
 
   return (
     <figure className="mt-5 min-w-0">
-      <div className="border-y border-background/20 py-5 sm:py-7">
+      <div className="border-y border-[var(--projects-border)] py-5 sm:py-7">
         {/* Mobile (< md) : variante verticale 100 % lisible sans rognage ni scroll horizontal */}
         <div className="mx-auto max-w-[440px] md:hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mobileDarkSrc} alt={alt} loading="lazy" className="block h-auto w-full dark:hidden" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mobileLightSrc} alt={alt} loading="lazy" className="hidden h-auto w-full dark:block" />
+          <img src={mobileSrc} alt={alt} loading="lazy" className="block h-auto w-full" />
         </div>
 
         {/* Tablette & desktop (md:) : variante horizontale plein cadre */}
         <div className="hidden md:block">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={desktopDarkSrc} alt={alt} loading="lazy" className="block h-auto w-full dark:hidden" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={desktopLightSrc} alt={alt} loading="lazy" className="hidden h-auto w-full dark:block" />
+          <img src={desktopSrc} alt={alt} loading="lazy" className="block h-auto w-full" />
         </div>
       </div>
-      <figcaption className="mt-3 font-mono text-[11px] leading-relaxed opacity-60">{caption}</figcaption>
+      <figcaption className="mt-3 font-mono text-[11px] leading-relaxed opacity-65">{caption}</figcaption>
     </figure>
   );
 }

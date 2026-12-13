@@ -9,8 +9,8 @@ import { isProjectSlug, projects, type Project } from "../data/projects";
 import { ProjectArchitecture } from "./project-architecture";
 
 /**
- * Projets en bloc inversé (encre sur papier ↔ papier sur encre).
- * Chaque projet est une ligne de titre qui se déplie sur place.
+ * Projets sur surface sombre dédiée (bloc marine en clair, surface élevée en sombre)
+ * afin d'éviter le flash lumineux en mode sombre tout en gardant un fort contraste.
  */
 export function Projects() {
   const t = useT();
@@ -28,7 +28,11 @@ export function Projects() {
   }, []);
 
   return (
-    <section id="projects" data-section-id="projects" className="bg-foreground text-background">
+    <section
+      id="projects"
+      data-section-id="projects"
+      className="bg-[var(--projects-bg)] text-[var(--projects-fg)] [--border:var(--projects-border)] [--primary:var(--projects-accent)] [--spot:var(--projects-accent)] dark:border-y dark:border-[var(--projects-border)]"
+    >
       <Container className="py-section">
         <SectionHead label={t("projects.title")} aside="2024 — 2026" />
         <p className="mt-12 max-w-3xl font-display text-lead font-medium tracking-[-0.02em]">
@@ -63,8 +67,8 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
   const detailsId = `${project.slug}-details`;
 
   return (
-    <li id={project.slug} className="scroll-mt-20 border-t border-background/25 last:border-b">
-      <div className="group/row -mx-4 px-4 transition-colors hover:bg-background/[0.04] sm:-mx-6 sm:px-6">
+    <li id={project.slug} className="scroll-mt-20 border-t border-[var(--projects-border)] last:border-b">
+      <div className="group/row -mx-4 px-4 transition-colors hover:bg-[var(--projects-fg)]/[0.04] sm:-mx-6 sm:px-6">
         <h3>
           <button
             type="button"
@@ -124,7 +128,7 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
               <p className="label-caps text-primary">{t("projects.work")}</p>
               <dl className="mt-6 grid gap-x-16 gap-y-10 md:grid-cols-2">
                 {project.work.map((item) => (
-                  <div key={item.titleKey} className="border-t border-background/25 pt-5">
+                  <div key={item.titleKey} className="border-t border-[var(--projects-border)] pt-5">
                     <dt className="font-display text-xl font-medium tracking-[-0.015em]">{t(item.titleKey)}</dt>
                     <dd className="mt-3 leading-relaxed text-pretty opacity-75">{t(item.textKey)}</dd>
                   </div>
@@ -133,7 +137,7 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
               <p className="mt-12 label-caps text-primary">{t("projects.architecture")}</p>
               <ProjectArchitecture slug={project.slug} locale={locale} />
 
-              <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-background/20 pt-6">
+              <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-[var(--projects-border)] pt-6">
                 <div>
                   <p className="label-caps text-primary">{t("projects.access")}</p>
                   <p className="mt-2 flex items-center gap-2 text-sm opacity-80">
