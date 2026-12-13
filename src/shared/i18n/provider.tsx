@@ -43,6 +43,27 @@ export function detectInitialLocale(): Locale {
   return "fr";
 }
 
+const localeListeners = new Set<() => void>();
+let clientLocaleCache: Locale | null = null;
+
+function subscribeLocale(listener: () => void) {
+  localeListeners.add(listener);
+  return () => {
+    localeListeners.delete(listener);
+  };
+}
+
+function getClientLocale(): Locale {
+  if (clientLocaleCache === null) {
+    clientLocaleCache = detectInitialLocale();
+  }
+  return clientLocaleCache;
+}
+
+function getServerLocale(): Locale {
+  return "fr";
+}
+
 interface LanguageProviderProps {
   children: React.ReactNode;
   /** Aggregated messages — see src/shared/i18n/messages.ts */
@@ -50,13 +71,12 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ children, messages }: LanguageProviderProps) {
-  // Start with "fr" on SSR to match the default; sync on mount.
-  const [locale, setLocaleState] = React.useState<Locale>("fr");
-
-  React.useEffect(() => {
-    const detected = detectInitialLocale();
-    setLocaleState(detected);
-  }, []);
+  // Start with "fr" on SSR, then sync cleanly with browser/localStorage without cascading effects.
+  const locale = React.useSyncExternalStore(
+    subscribeLocale,
+    getClientLocale,
+    getServerLocale
+  );
 
   React.useEffect(() => {
     document.documentElement.lang = locale;
@@ -72,12 +92,13 @@ export function LanguageProvider({ children, messages }: LanguageProviderProps) 
   }, [locale, messages]);
 
   const setLocale = React.useCallback((next: Locale) => {
-    setLocaleState(next);
+    clientLocaleCache = next;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* ignore */
     }
+    localeListeners.forEach((listener) => listener());
   }, []);
 
   const t = React.useCallback(
