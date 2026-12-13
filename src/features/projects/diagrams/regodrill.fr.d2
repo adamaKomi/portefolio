@@ -1,0 +1,77 @@
+vars: {
+  d2-config: {
+    theme-id: 200
+    layout-engine: elk
+    pad: 16
+    theme-overrides: {
+      N1: "#f4efe5"
+      N2: "#c7c1b4"
+      N3: "#7c88a6"
+      N4: "#465475"
+      N5: "#24304d"
+      N6: "#1d2842"
+      N7: "transparent"
+      B1: "#8592b0"
+      B2: "#6b7896"
+      B3: "#354363"
+      B4: "#232f4c"
+      B5: "#1b253e"
+      B6: "#161f36"
+      AA2: "#8592b0"
+      AA4: "#232f4c"
+      AA5: "#1b253e"
+      AB4: "#232f4c"
+      AB5: "#1b253e"
+    }
+  }
+}
+direction: right
+
+vscode: "Extension VS Code (TS)\nTextMate · YAML Gatekeeper\nCodeLens & Quick Fix"
+
+core: "regodrill (Go · SDK OPA embarqué)" {
+  style.stroke-dash: 3
+  direction: right
+
+  mutate: "AST & 10 opérateurs\nPatchs en mémoire" {
+    style.stroke: "#e06040"
+    style.stroke-width: 2
+    style.fill: "#263454"
+  }
+
+  engine: "Sélection par couverture\nWorkers parallèles (fastrun)"
+
+  check: "regodrill check\nParse & types (v0 / v1)"
+
+  mutate -> engine: "mutants" {
+    style.stroke: "#e06040"
+    style.font-color: "#f4efe5"
+    style.stroke-width: 2
+  }
+}
+
+outputs: "Rapports & CI" {
+  direction: down
+  json: "JSON v1 (plages UTF-16)\nDiagnostics éditeur"
+  sarif: "SARIF 2.1.0 · --since\nGitHub Code Scanning"
+}
+
+vscode -> core.mutate: "CLI vérifié (SHA-256)" {
+  style.stroke: "#e06040"
+  style.font-color: "#f4efe5"
+  style.stroke-width: 2
+}
+
+vscode -> core.check: "ConstraintTemplate" {
+  style.stroke-dash: 3
+}
+
+core.engine -> outputs.json: "survivants" {
+  style.stroke: "#e06040"
+  style.font-color: "#f4efe5"
+  style.stroke-width: 2
+}
+
+core.engine -> outputs.sarif: "gate CI" {
+  style.stroke-dash: 3
+}

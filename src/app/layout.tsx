@@ -106,6 +106,8 @@ const jsonLd = {
     "Software Architecture",
     "Clean Architecture",
     "Domain-Driven Design",
+    "Go",
+    "Open Policy Agent (Rego)",
     "Next.js",
     "Spring Boot",
     "NestJS",

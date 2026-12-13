@@ -19,10 +19,10 @@ interface SkillRow {
 const skills: SkillRow[] = [
   {
     labelKey: "skills.backend",
-    items: "Node.js (NestJS, Express), Python (FastAPI), Java (Spring Boot)",
+    items: "Go, Node.js (NestJS, Express), Python (FastAPI), Java (Spring Boot)",
     proofs: [
+      { label: "Regodrill", href: "#regodrill" },
       { label: "Editalis", href: "#editalis" },
-      { label: "Parkour", href: "#parkour" },
       { label: "QueueClock", href: "#queueclock" },
     ],
   },
@@ -30,6 +30,7 @@ const skills: SkillRow[] = [
     labelKey: "skills.frontend",
     items: "React, Next.js, TypeScript, Tailwind CSS",
     proofs: [
+      { label: "Rego Syntax Support", href: "#regodrill" },
       { label: "Editalis", href: "#editalis" },
       { label: "QueueClock", href: "#queueclock" },
     ],
@@ -37,17 +38,13 @@ const skills: SkillRow[] = [
   {
     labelKey: "skills.mobile",
     items: "React Native, Expo",
-    proofs: [
-      { label: "Parkour", href: "#parkour" },
-      { label: "QueueClock", href: "#queueclock" },
-    ],
+    proofs: [{ label: "QueueClock", href: "#queueclock" }],
   },
   {
     labelKey: "skills.data",
     items: "PostgreSQL (Prisma, TypeORM), Redis, Qdrant",
     proofs: [
       { label: "Editalis", href: "#editalis" },
-      { label: "Parkour", href: "#parkour" },
       { label: "QueueClock", href: "#queueclock" },
     ],
   },
@@ -56,7 +53,6 @@ const skills: SkillRow[] = [
     items: "Socket.io, BullMQ, Celery",
     proofs: [
       { label: "Editalis", href: "#editalis" },
-      { label: "Parkour", href: "#parkour" },
       { label: "QueueClock", href: "#queueclock" },
       { label: "WebSockets & Redis", href: "/blog/websockets-redis-temps-reel", internalRoute: true },
     ],
@@ -72,8 +68,9 @@ const skills: SkillRow[] = [
   },
   {
     labelKey: "skills.devops",
-    items: "Docker, GitHub Actions, Jest, Pytest",
+    items: "OPA / Rego, Docker, GitHub Actions, GoReleaser, Jest, Pytest",
     proofs: [
+      { label: "Regodrill", href: "#regodrill" },
       { label: "Editalis", href: "#editalis" },
       { label: "QueueClock", href: "#queueclock" },
     ],

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { Container, SectionHead } from "@/shared/ui";
 import { useLanguage, useT } from "@/shared/i18n";
@@ -137,21 +138,76 @@ function ProjectRow({ project, index, open, onToggle }: ProjectRowProps) {
               <p className="mt-12 label-caps text-primary">{t("projects.architecture")}</p>
               <ProjectArchitecture slug={project.slug} locale={locale} />
 
-              <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-[var(--projects-border)] pt-6">
+              {project.previews && project.previews.length > 0 && (
+                <div className="mt-12">
+                  <p className="label-caps text-primary">{t("projects.distribution")}</p>
+                  <div className="mt-5 grid gap-6 md:grid-cols-2">
+                    {project.previews.map((preview) => (
+                      <a
+                        key={preview.src}
+                        href={preview.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block overflow-hidden border border-[var(--projects-border)] transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      >
+                        <Image
+                          src={preview.src}
+                          alt={t(preview.altKey)}
+                          width={preview.width}
+                          height={preview.height}
+                          sizes="(min-width: 768px) 42vw, 92vw"
+                          className="block h-auto w-full"
+                        />
+                        <div className="flex items-center justify-between gap-3 border-t border-[var(--projects-border)] px-3.5 py-2.5 font-mono text-xs leading-snug opacity-85 transition-opacity group-hover:opacity-100">
+                          <span>{t(preview.labelKey)}</span>
+                          <ArrowUpRight
+                            className="size-3.5 shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
                 <div>
                   <p className="label-caps text-primary">{t("projects.access")}</p>
                   <p className="mt-2 flex items-center gap-2 text-sm opacity-80">
-                    <Lock className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                    {!project.links && (
+                      <Lock className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                    )}
                     <span>{t(project.accessKey)}</span>
                   </p>
                 </div>
-                <a
-                  href="#contact"
-                  className="link-spot inline-flex items-center gap-1 text-sm font-medium"
-                >
-                  {t(project.accessCtaKey)}
-                  <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                {project.links ? (
+                  <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium">
+                    {project.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-spot inline-flex items-center gap-1"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  project.accessCtaKey && (
+                    <a
+                      href="#contact"
+                      className="link-spot inline-flex items-center gap-1 text-sm font-medium"
+                    >
+                      {t(project.accessCtaKey)}
+                      <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+                    </a>
+                  )
+                )}
               </div>
             </div>
           </div>
